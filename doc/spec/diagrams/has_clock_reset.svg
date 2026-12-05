@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="1100" height="470" fill="#FFFFFF"/>
+<rect x="190" y="20" width="210" height="430" rx="6" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="295.0" y="37" text-anchor="middle" font-size="12" font-weight="bold">safe_domain</text>
+<rect x="440" y="20" width="330" height="430" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="605.0" y="37" text-anchor="middle" font-size="12" font-weight="bold">soc_clk_rst_gen</text>
+<rect x="20" y="60" width="130" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
+<text x="85.0" y="81.5" text-anchor="middle" font-size="12" font-weight="bold">pad_xtal_in</text>
+<text x="85.0" y="96.5" text-anchor="middle" font-size="12" font-weight="normal">ref_clk</text>
+<rect x="20" y="300" width="130" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
+<text x="85.0" y="329.0" text-anchor="middle" font-size="12" font-weight="bold">pad_reset_n</text>
+<rect x="210" y="60" width="170" height="50" rx="6" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="295.0" y="89.0" text-anchor="middle" font-size="12" font-weight="bold">slow_clk_o</text>
+<rect x="210" y="300" width="170" height="50" rx="6" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="295.0" y="321.5" text-anchor="middle" font-size="12" font-weight="bold">rstgen (ref_clk)</text>
+<text x="295.0" y="336.5" text-anchor="middle" font-size="12" font-weight="normal">rst_no / rstn_por</text>
+<rect x="460" y="60" width="130" height="45" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="525.0" y="86.5" text-anchor="middle" font-size="12" font-weight="bold">FLL SoC</text>
+<rect x="460" y="130" width="130" height="45" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="525.0" y="156.5" text-anchor="middle" font-size="12" font-weight="bold">FLL PER</text>
+<rect x="460" y="200" width="130" height="45" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="525.0" y="226.5" text-anchor="middle" font-size="12" font-weight="bold">FLL CLUSTER</text>
+<rect x="620" y="60" width="130" height="45" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="685.0" y="86.5" text-anchor="middle" font-size="12" font-weight="bold">clk mux2</text>
+<rect x="620" y="130" width="130" height="45" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="685.0" y="156.5" text-anchor="middle" font-size="12" font-weight="bold">clk mux2</text>
+<rect x="620" y="200" width="130" height="45" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="685.0" y="226.5" text-anchor="middle" font-size="12" font-weight="bold">clk mux2</text>
+<rect x="460" y="300" width="130" height="50" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="525.0" y="329.0" text-anchor="middle" font-size="12" font-weight="bold">rstgen SoC</text>
+<rect x="620" y="300" width="130" height="50" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="685.0" y="329.0" text-anchor="middle" font-size="12" font-weight="bold">rstgen Cluster</text>
+<rect x="810" y="60" width="270" height="45" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="945.0" y="86.16666666666667" text-anchor="middle" font-size="11" font-weight="bold">soc_clk → FC, L2, interconnect, APB</text>
+<rect x="810" y="130" width="270" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
+<text x="945.0" y="156.16666666666666" text-anchor="middle" font-size="11" font-weight="bold">per_clk → uDMA peripherals</text>
+<rect x="810" y="200" width="270" height="45" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="945.0" y="226.16666666666666" text-anchor="middle" font-size="11" font-weight="bold">cluster_clk → pulp_cluster</text>
+<rect x="810" y="300" width="270" height="50" rx="6" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
+<text x="945.0" y="328.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">soc_rstn / cluster_rstn</text>
+<rect x="460" y="390" width="290" height="40" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
+<text x="605.0" y="413.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">sel_fll_clk_i (bypass: ref_clk)</text>
+<polyline points="150,85 210,85" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="150,325 210,325" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="380,85 460,85" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="407.7" y="76.0" width="24.6" height="16" fill="#FFFFFF" opacity="0.9"/>
+<text x="420.0" y="88.0" text-anchor="middle" font-size="11" fill="#222">ref</text>
+<polyline points="590,82 620,82" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="750,82 810,82" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="590,152 620,152" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="750,152 810,152" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="590,222 620,222" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="750,222 810,222" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="380,325 460,325" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="590,325 620,325" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="750,325 810,325" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="685,390 685,245" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#a)"/>
+</svg>
