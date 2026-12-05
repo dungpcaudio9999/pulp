@@ -121,11 +121,11 @@
 | 0x08 | `FCFETCH` | RW | 0 | FC fetch enable (top-level gán `fc_fetch_en_i=1`) |
 | 0x10–0x1C | `PADFUN0..3` | RW | 0 | 2 bit/pad × 64 pad (không có tác dụng, HDS_01 L1) |
 | 0x20–0x5C | `PADCFG0..15` | RW | 0 | 8 bit/pad (dùng `[4:0]`) × 4 pad/register |
-| 0x70 | `CLUSTER_CTRL` | RW | `byp=1, pow=0, fetch=0, rstn=1` | `[0]` byp, `[1]` pow, `[2]` fetch_en, `[3]` rstn |
+| 0x70 | `CLUSTER_CTRL` | RW | `byp=1, pow=0, fetch=0, rstn=1` | `[0]` byp, `[1]` pow, `[2]` fetch_en (**không được nối** vào cluster), `[3]` rstn |
 | 0x74 | `JTAGREG` | RW | 0 | `[7:0]` ghi ra TAP; `[15:8]` đọc từ TAP (sync) |
 | 0x78 | `CTRL_PER` | RW | 0 | `[0]` `sel_hyper_axi` (khi có `HYPER_RAM`) |
 | 0x7C | `CLUSTER_IRQ` | RW | 0 | `[0]` IRQ gửi sang cluster |
-| 0x80 / 0x84 | `CLUSTER_BOOT_ADDR0/1` | RW | 0 | Boot address cluster (64-bit) |
+| 0x80 / 0x84 | `CLUSTER_BOOT_ADDR0/1` | RW | 0 | Boot address cluster (64-bit); **không được nối** vào cluster (HDS_08 L1) |
 | 0xA0 | `CORESTATUS` | RW | 0 | `[31]` EOC, `[30:0]` status; testbench dùng để kết thúc test |
 | 0xC0 | `CS_RO` | RO | | Mirror của `CORESTATUS` |
 | 0xC4 | `BOOTSEL` | RO | pad | `{30'b0, bootsel[1:0]}` |

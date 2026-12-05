@@ -31,10 +31,10 @@ Cluster nối với SoC qua 2 cổng AXI bất đồng bộ:
 | F3 | TCDM | 64 KiB, 16 bank × 4 KiB, word-interleaved, `TEST_SET_BIT=20` (alias test-and-set) |
 | F4 | Interconnect | HCI (Heterogeneous Cluster Interconnect): log interconnect cho core + DMA + 4 ext port; shallow port 4×32-bit cho HWPE |
 | F5 | I-cache | `PRIVATE_ICACHE` → `icache_hier_top`: L0/L1 private mỗi core + L1.5 shared, 4 KiB, 4-way, `NB_CACHE_BANKS=2`, line 128-bit |
-| F6 | DMA | `dmac_wrap` (MCHAN), `NB_DMAS=4` port TCDM, `NB_CTRLS=2` (cluster core + FC), `NB_OUTSND_BURSTS=8` |
+| F6 | DMA | `dmac_wrap` (MCHAN), `NB_DMAS=4` port TCDM, `NB_CTRLS=10` (8 core + cluster + FC), `NB_TRANSFERS=16`, `NB_OUTSND_BURSTS=8`. Chi tiết: [HDS_06](HDS_06_mchan.md) |
 | F7 | HWPE | `hwpe_subsystem` (MAC engine), `NB_HWPE_PORTS=4` |
-| F8 | Event Unit | `event_unit_flex`: barrier, mutex, dispatch, SW event, clock gating core khi sleep |
-| F9 | Boot | `BOOT_ADDR=0x1C00_0000`, `ROM_BOOT_ADDR=0x1A00_0000`; boot address có thể ghi đè từ SoC (`cluster_boot_addr_i`) |
+| F8 | Event Unit | `event_unit_flex`: barrier, mutex, dispatch, SW event, clock gating core khi sleep. Chi tiết: [HDS_07](HDS_07_event_unit.md) |
+| F9 | Boot | `BOOT_ADDR=0x1C00_0000` (reset value của `cluster_control_unit.BOOT_ADDR[i]`). FC phải ghi `BOOT_ADDR[i]` và `FETCH_EN` qua AXI; tín hiệu boot/fetch từ SoC không được nối. Chi tiết: [HDS_08](HDS_08_cluster_control_unit.md) |
 | F10 | Cluster clock gate | `cluster_clock_gate` theo `busy` / EU |
 
 ### 1.3 Limitations
@@ -86,18 +86,18 @@ Cluster nối với SoC qua 2 cổng AXI bất đồng bộ:
 
 | ID | Name | Địa chỉ | Module |
 |---|---|---|---|
-| 0 | EOC / cluster control | `0x1020_0000` | `cluster_control_unit` (fetch enable từng core, boot addr, EOC) |
+| 0 | EOC / cluster control | `0x1020_0000` | `cluster_control_unit` (fetch enable từng core, boot addr, EOC); xem [HDS_08](HDS_08_cluster_control_unit.md) |
 | 1 | Timer | `0x1020_0400` | `cluster_timer_wrap` (`timer_unit`) |
-| 2–3 | Event Unit | `0x1020_0800` | `event_unit_top` (`event_unit_flex`) |
+| 2–3 | Event Unit | `0x1020_0800` | `event_unit_top` (`event_unit_flex`); 2 slot được gộp vào 1 port; xem [HDS_07](HDS_07_event_unit.md) |
 | 4 | HWPE | `0x1020_1000` | `hwpe_subsystem` config |
 | 5 | I-cache ctrl | `0x1020_1400` | `hier_icache_ctrl_unit_wrap` (enable, flush, stat) |
 | 6 | DMA (cluster) | `0x1020_1800` | MCHAN ctrl port 0 |
 | 7 | DMA (FC) | `0x1020_1C00` | MCHAN ctrl port 1 |
 | 8 | Decomp | `0x1020_2000` | Không dùng |
-| 9 | External | `0x1020_2400` | Ra AXI |
+| 9 | External | `0x1020_2400` | Truy cập trực tiếp vào slot này bị `xbar_pe_wrap` chuyển sang error slave (tránh vòng lặp địa chỉ) |
 | 10 | Error | — | Địa chỉ không hợp lệ |
 
-Ngoài ra `core_demux` có "demux peripheral" (EU, MCHAN), truy cập trực tiếp không qua xbar tại `0x1020_4000–0x1020_7FFF` để giảm latency (`core_demux.sv:394`).
+Ngoài ra `core_demux` có "demux peripheral", truy cập trực tiếp không qua xbar để giảm latency (`core_demux.sv:394`, `periph_demux.sv`): MCHAN tại `0x1020_7800` (`addr[13:10]=1110`), EU tại `0x1020_7C00` (`addr[13:10]=1111`). Mỗi core chỉ thấy port của chính mình.
 
 ## 5. Sub-blocks
 
@@ -115,7 +115,7 @@ Ngoài ra `core_demux` có "demux peripheral" (EU, MCHAN), truy cập trực ti�
 16 bank SRAM 1024 × 32-bit (`tc_sram` / SCM khi `SCM_IMPLEMENTED`). Bank = `addr[5:2]`, row = `addr[15:6]`.
 
 ### 5.4 DMA (`dmac_wrap` → MCHAN)
-- 2 control port (cluster core, FC). Mỗi core có queue riêng (command FIFO).
+- 10 control port: 8 port riêng của core (demux), 1 port cluster, 1 port FC. Mỗi port có queue riêng. Xem [HDS_06](HDS_06_mchan.md).
 - TCDM side: 4 port 32-bit. Ext side: AXI 64-bit qua `cluster_bus_wrap`.
 - Event: `dma_events[1:0]` mỗi core (bit 9:8 trong event map), `dma_pe_evt` gửi sang FC.
 
@@ -164,11 +164,11 @@ Core gọi `p.elw` (event load word) tới EU → core bị clock-gate tới khi
 
 ## 8. Software programming (khởi động cluster từ FC)
 1. FC cấu hình FLL CLUSTER (`0x1A10_0000`).
-2. Ghi `CLUSTER_CTRL` (`0x1A10_4070`): `pow=1`, `byp=0`, `rstn=1`.
-3. Ghi boot address vào `cluster_control_unit` (`0x1020_0000` + offset boot addr) hoặc `CLUSTER_BOOT_ADDR0`.
-4. Ghi fetch enable cho các core (`cluster_control_unit`).
-5. Core 0 (master) dispatch công việc qua EU dispatch (`0x1020_0800`…); các core khác chờ ở `p.elw`.
-6. Khi xong, cluster báo qua EOC / event `dma_pe_evt` / `CORESTATUS`.
+2. Ghi `apb_soc_ctrl.CLUSTER_CTRL` (`0x1A10_4070`): `pow=1`, `byp=0`, `rstn=1`. Bit `fetch_en` và `CLUSTER_BOOT_ADDR0/1` của SoC **không có tác dụng**, vì `cluster_domain` gán `fetch_en_i = 0`.
+3. Ghi `BOOT_ADDR[i]` của `cluster_control_unit` (`0x1020_0040 + 4·i`).
+4. Ghi `FETCH_EN` (`0x1020_0008`) = `0xFF`.
+5. Core 0 (master) dispatch công việc qua EU dispatch (`0x1020_7C80`); các core khác chờ bằng `p.elw` trên EU.
+6. Khi xong, cluster báo qua `EOC` (`0x1020_0000`), DMA FC event, hoặc `CORESTATUS`.
 
 ## 9. Verification
 | ID | Mục tiêu | Phương pháp |
@@ -185,5 +185,4 @@ Core gọi `p.elw` (event load word) tới EU → core bị clock-gate tới khi
 ## 10. Open issues
 | ID | Nội dung |
 |---|---|
-| O1 | Register map chi tiết của `cluster_control_unit`, EU, MCHAN: tham chiếu README của IP tương ứng |
 | O2 | Xác nhận công thức bank/row TCDM khi có HWPE shallow port |

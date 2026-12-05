@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="1160" height="560" fill="#FFFFFF"/>
+<rect x="10" y="10" width="1140" height="540" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="580.0" y="29" text-anchor="middle" font-size="14" font-weight="bold">dmac_wrap → mchan (NB_CTRLS = 10, NB_TRANSFERS = 16)</text>
+<rect x="300" y="60" width="330" height="250" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="465.0" y="77" text-anchor="middle" font-size="12" font-weight="bold">ctrl_unit</text>
+<rect x="30" y="60" width="220" height="90" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="140.0" y="94.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">8 × core ctrl port</text>
+<text x="140.0" y="108.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">(demux 0x1020_7800)</text>
+<text x="140.0" y="122.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">XBAR_TCDM_BUS</text>
+<rect x="30" y="170" width="220" height="60" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="140.0" y="196.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">cluster ctrl port</text>
+<text x="140.0" y="210.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">(periph xbar 0x1020_1800)</text>
+<rect x="30" y="250" width="220" height="60" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="140.0" y="276.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">FC ctrl port</text>
+<text x="140.0" y="290.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(periph xbar 0x1020_1C00)</text>
+<rect x="320" y="95" width="140" height="70" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="390.0" y="126.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">ctrl_if / ctrl_fsm</text>
+<text x="390.0" y="140.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">× NB_CTRLS</text>
+<rect x="470" y="95" width="140" height="70" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="540.0" y="126.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">trans_allocator</text>
+<text x="540.0" y="140.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">16 transfer ID</text>
+<rect x="320" y="180" width="140" height="55" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="390.0" y="204.33333333333334" text-anchor="middle" font-size="10" font-weight="bold">trans_queue</text>
+<text x="390.0" y="217.33333333333334" text-anchor="middle" font-size="10" font-weight="normal">(per ctrl, depth 2)</text>
+<rect x="470" y="180" width="140" height="55" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="540.0" y="204.33333333333334" text-anchor="middle" font-size="10" font-weight="bold">twd_trans_queue</text>
+<text x="540.0" y="217.33333333333334" text-anchor="middle" font-size="10" font-weight="normal">+ splitter (2D)</text>
+<rect x="320" y="245" width="290" height="50" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
+<text x="465.0" y="273.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">trans_arbiter (RR) → global queue (16)</text>
+<rect x="680" y="60" width="200" height="110" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="780.0" y="104.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">trans_unit</text>
+<text x="780.0" y="118.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">trans_aligner</text>
+<text x="780.0" y="132.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">trans_buffers</text>
+<rect x="680" y="200" width="200" height="110" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="780.0" y="244.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">tcdm_unit</text>
+<text x="780.0" y="258.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">tcdm_tx_if / rx_if</text>
+<text x="780.0" y="272.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">4 × 32-bit TCDM</text>
+<rect x="920" y="60" width="210" height="250" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="1025.0" y="146.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">ext_unit</text>
+<text x="1025.0" y="160.66666666666666" text-anchor="middle" font-size="11" font-weight="normal"></text>
+<text x="1025.0" y="174.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">ext_tx_if / ext_rx_if</text>
+<text x="1025.0" y="188.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">AW/W/B/AR/R buffers</text>
+<text x="1025.0" y="202.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">ext_tid_gen</text>
+<text x="1025.0" y="216.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">8 outstanding burst</text>
+<text x="1025.0" y="230.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">burst 256 B</text>
+<rect x="680" y="380" width="200" height="60" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
+<text x="780.0" y="413.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">HCI → TCDM banks</text>
+<rect x="920" y="380" width="210" height="60" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
+<text x="1025.0" y="406.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">AXI 64-bit → cluster_bus</text>
+<text x="1025.0" y="420.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ C2S → L2</text>
+<rect x="300" y="360" width="330" height="120" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="465.0" y="395.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">synch_unit</text>
+<text x="465.0" y="409.6666666666667" text-anchor="middle" font-size="11" font-weight="normal"></text>
+<text x="465.0" y="423.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">term_event_o[8], term_irq_o[8] → EU (dma bit 8/9)</text>
+<text x="465.0" y="437.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">term_event_pe / term_irq_pe → SoC (edge prop.)</text>
+<text x="465.0" y="451.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">term_event_cl / term_irq_cl</text>
+<polyline points="250,105 320,130" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="250,200 300,200" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="250,280 300,280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="630,270 680,270" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="630,115 680,115" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="880,115 920,115" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="780,170 780,200" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="780,310 780,380" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="1025,310 1025,380" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="465,310 465,360" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+</svg>

@@ -314,7 +314,7 @@ def hds_cluster():
     d.box("tcdm", 30, 330, 560, 60, "tcdm_banks_wrap: 16 bank × 4 KiB = 64 KiB (word-interleaved)", "mem", font=11)
     d.box("dma", 30, 430, 270, 80, "dmac_wrap (MCHAN)\nNB_DMAS = 4, 8 outstanding\nTCDM ↔ AXI", "cluster", font=11)
     d.box("hwpe", 320, 430, 270, 80, "hwpe_subsystem\n(MAC engine, 4 port HCI)", "cluster", font=11)
-    d.box("per", 610, 330, 260, 180, "cluster_peripherals\n\n0 EOC\n1 timer\n2–3 event unit\n4 HWPE cfg\n5 I-cache ctrl\n6 DMA (cluster)  7 DMA (FC)\n9 ext → AXI   10 error", "cluster", font=10)
+    d.box("per", 610, 330, 260, 180, "cluster_peripherals\n\n0 EOC\n1 timer\n2–3 event unit\n4 HWPE cfg\n5 I-cache ctrl\n6 DMA (cluster)  7 DMA (FC)\n9 ext (→ error)   10 error", "cluster", font=10)
     d.box("a2m", 890, 330, 260, 50, "axi2mem_wrap → TCDM", "bus", font=11)
     d.box("a2p", 890, 390, 260, 50, "axi2per_wrap → periph xbar", "bus", font=11)
     d.box("p2a", 890, 450, 260, 60, "per2axi_wrap\ncore → AXI (SoC / L2)", "bus", font=11)
@@ -360,8 +360,92 @@ def hds_debug():
     return d
 
 
+# ===================================================================== HDS 06
+def hds_mchan():
+    d = Diagram("hds06_mchan", 1160, 560)
+    d.box("top", 10, 10, 1140, 540, "dmac_wrap \u2192 mchan (NB_CTRLS = 10, NB_TRANSFERS = 16)", "cluster", True, 14)
+    d.box("cores", 30, 60, 220, 90, "8 \u00d7 core ctrl port\n(demux 0x1020_7800)\nXBAR_TCDM_BUS", "cluster", font=11)
+    d.box("cl", 30, 170, 220, 60, "cluster ctrl port\n(periph xbar 0x1020_1800)", "cluster", font=11)
+    d.box("fc", 30, 250, 220, 60, "FC ctrl port\n(periph xbar 0x1020_1C00)", "soc", font=11)
+    d.box("ctrl", 300, 60, 330, 250, "ctrl_unit", "cluster", True)
+    d.box("fsm", 320, 95, 140, 70, "ctrl_if / ctrl_fsm\n\u00d7 NB_CTRLS", "cluster", font=11)
+    d.box("alloc", 470, 95, 140, 70, "trans_allocator\n16 transfer ID", "cluster", font=11)
+    d.box("q", 320, 180, 140, 55, "trans_queue\n(per ctrl, depth 2)", "cluster", font=10)
+    d.box("twd", 470, 180, 140, 55, "twd_trans_queue\n+ splitter (2D)", "cluster", font=10)
+    d.box("arb", 320, 245, 290, 50, "trans_arbiter (RR) \u2192 global queue (16)", "bus", font=11)
+    d.box("tu", 680, 60, 200, 110, "trans_unit\ntrans_aligner\ntrans_buffers", "cluster", font=11)
+    d.box("tcdm", 680, 200, 200, 110, "tcdm_unit\ntcdm_tx_if / rx_if\n4 \u00d7 32-bit TCDM", "cluster", font=11)
+    d.box("ext", 920, 60, 210, 250, "ext_unit\n\next_tx_if / ext_rx_if\nAW/W/B/AR/R buffers\next_tid_gen\n8 outstanding burst\nburst 256 B", "cluster", font=11)
+    d.box("hci", 680, 380, 200, 60, "HCI \u2192 TCDM banks", "mem", font=11)
+    d.box("axi", 920, 380, 210, 60, "AXI 64-bit \u2192 cluster_bus\n\u2192 C2S \u2192 L2", "bus", font=11)
+    d.box("sync", 300, 360, 330, 120, "synch_unit\n\nterm_event_o[8], term_irq_o[8] \u2192 EU (dma bit 8/9)\nterm_event_pe / term_irq_pe \u2192 SoC (edge prop.)\nterm_event_cl / term_irq_cl", "cluster", font=11)
+    d.edge([(250, 105), (320, 130)])
+    d.edge([(250, 200), (300, 200)])
+    d.edge([(250, 280), (300, 280)])
+    d.edge([(630, 270), (680, 270)])
+    d.edge([(630, 115), (680, 115)])
+    d.edge([(880, 115), (920, 115)], both=True)
+    d.edge([(780, 170), (780, 200)], both=True)
+    d.edge([(780, 310), (780, 380)], both=True)
+    d.edge([(1025, 310), (1025, 380)], both=True)
+    d.edge([(465, 310), (465, 360)])
+    return d
+
+
+# ===================================================================== HDS 07
+def hds_eu():
+    d = Diagram("hds07_event_unit", 1160, 600)
+    d.box("top", 10, 10, 1140, 580, "event_unit_top (event_unit_flex 1.4.1)", "cluster", True, 14)
+    d.box("bus", 30, 60, 270, 70, "speriph_slave (0x1020_0800)\n\u2192 periph_FIFO_id (pipeline)", "bus", font=11)
+    d.box("dmx", 30, 150, 270, 70, "eu_direct_link[8]\n(core demux 0x1020_7C00)", "bus", font=11)
+    d.box("mux", 330, 60, 250, 160, "event_unit_interface_mux\n\naddr[10:7] \u2192 core / barrier /\nSW trig / SoC FIFO\nbarrier arb: ff1 (fixed prio)", "bus", font=11)
+    d.box("core", 620, 60, 250, 230, "event_unit_core \u00d7 8\n\nevent_mask, irq_mask\nevent_buffer (32 bit)\nsw_events_mask\nclock FSM:\nACTIVE / SLEEP /\nIRQ_WHILE_SLEEP\n\u2192 core_clock_en_o\n\u2192 irq_req / irq_id", "cluster", font=11)
+    d.box("barr", 330, 250, 250, 60, "hw_barrier_unit \u00d7 8\ntrigger / target mask", "cluster", font=11)
+    d.box("mut", 330, 330, 250, 50, "hw_mutex_unit \u00d7 1 (32-bit msg)", "cluster", font=11)
+    d.box("dis", 330, 400, 250, 50, "hw_dispatch (FIFO 8)", "cluster", font=11)
+    d.box("trg", 330, 470, 250, 50, "interc_sw_evt_trig (8 SW event)", "cluster", font=11)
+    d.box("soc", 620, 330, 250, 70, "soc_periph_fifo (depth 8)\n\u2190 SoC event 8-bit (CDC FIFO)", "soc", font=11)
+    d.box("map", 620, 420, 250, 100, "cluster_event_map\nDMA, timer, HWPE, cluster evt\n\u2192 32-bit event line / core", "cluster", font=11)
+    d.box("cores", 910, 60, 220, 230, "8 \u00d7 RISC-V core\n\nclock gate (core_region)\nirq_req / irq_id / ack\ndebug_req (pass-through)\ncore_busy", "cluster", font=11)
+    d.edge([(300, 95), (330, 95)])
+    d.edge([(300, 185), (330, 185)])
+    d.edge([(580, 140), (620, 140)], both=True)
+    d.edge([(455, 220), (455, 250)], both=True)
+    d.edge([(580, 360), (620, 360)])
+    d.edge([(850, 420), (850, 290)])
+    d.edge([(580, 280), (600, 280), (600, 270), (620, 270)])
+    d.edge([(870, 175), (910, 175)], both=True)
+    return d
+
+
+# ===================================================================== HDS 08
+def hds_ccu():
+    d = Diagram("hds08_cluster_control_unit", 1100, 440)
+    d.box("bus", 20, 40, 220, 70, "speriph_slave[0]\n0x1020_0000\n(XBAR_PERIPH_BUS)", "bus", font=11)
+    d.box("ext", 20, 170, 220, 100, "fetch_en_i = 0\nen_sa_boot_i = 0\n(tied in cluster_domain)", "ext", font=11)
+    d.box("ccu", 280, 20, 420, 400, "cluster_control_unit", "cluster", True)
+    d.box("dec", 300, 60, 180, 70, "addr[7:6], [5:3]\ndecoder\ngnt = 1, rvalid +1 cycle", "cluster", font=10)
+    d.box("fsm", 300, 160, 180, 100, "boot FSM\nRESET\u2192BOOT\u2192\nWAIT_FETCH\u2192LIMBO", "cluster", font=11)
+    d.box("regs", 500, 60, 180, 340, "Registers\n\nEOC\nFETCH_EN[7:0]\nEVENT\nHCI_CTRL / HWPE_EN\nFREGFILE_DIS\nCLUSTER_CG_EN\nDBG_RESUME / STATUS\nDBG_HALT_MASK\nBOOT_ADDR[0..7]\nTCDM_ARB_POLICY[1:0]", "cluster", font=11)
+    d.box("dbg", 300, 290, 180, 110, "debug halt logic\nrising edge of\n|(halted & mask)\n\u2192 core_halt_o", "dbg", font=11)
+    d.box("o1", 760, 30, 320, 50, "fetch_enable_o[8], boot_addr_o[8] \u2192 cores", "cluster", font=11)
+    d.box("o2", 760, 100, 320, 50, "eoc_o \u2192 SoC / tb", "soc", font=11)
+    d.box("o3", 760, 170, 320, 50, "cluster_cg_en_o \u2192 cluster_clock_gate", "cluster", font=11)
+    d.box("o4", 760, 240, 320, 50, "hci_ctrl_o, hwpe_en_o, TCDM_arb_policy_o", "bus", font=11)
+    d.box("o5", 760, 310, 320, 50, "fregfile_disable_o \u2192 cores (FPU RF)", "cluster", font=11)
+    d.box("o6", 760, 380, 320, 40, "core_halt_o / core_resume_o (not connected)", "dbg", font=10)
+    d.edge([(240, 75), (300, 95)])
+    d.edge([(240, 220), (300, 210)])
+    d.edge([(480, 95), (500, 95)])
+    d.edge([(480, 210), (500, 210)])
+    for y in (55, 125, 195, 265, 335, 400):
+        d.edge([(680, min(y, 390)), (760, y)], width=1)
+    return d
+
+
 if __name__ == "__main__":
-    for fn in (has_top, has_clock, has_memmap, hds_top, hds_soc, hds_per, hds_cluster, hds_debug):
+    for fn in (has_top, has_clock, has_memmap, hds_top, hds_soc, hds_per, hds_cluster, hds_debug,
+               hds_mchan, hds_eu, hds_ccu):
         dg = fn()
         dg.save()
         print("wrote", dg.name)

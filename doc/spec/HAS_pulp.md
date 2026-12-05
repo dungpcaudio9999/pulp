@@ -21,6 +21,9 @@
 | [HDS_03_soc_peripherals.md](HDS_03_soc_peripherals.md) | `soc_peripherals`: APB node, uDMA, SoC control, timer, event |
 | [HDS_04_cluster.md](HDS_04_cluster.md) | `cluster_domain` / `pulp_cluster` |
 | [HDS_05_debug.md](HDS_05_debug.md) | Debug subsystem: JTAG, RISC-V Debug Module |
+| [HDS_06_mchan.md](HDS_06_mchan.md) | Cluster DMA (MCHAN) |
+| [HDS_07_event_unit.md](HDS_07_event_unit.md) | Cluster Event Unit |
+| [HDS_08_cluster_control_unit.md](HDS_08_cluster_control_unit.md) | Cluster Control Unit |
 | [diagrams/](diagrams/) | Sơ đồ `.drawio` (sửa được) và `.svg` (hiển thị) |
 
 ---
@@ -205,7 +208,7 @@ Thiết kế RTL không có UPF (Unified Power Format). Kiến trúc chuẩn b�
 1. Sau reset, `fc_fetch_en_i = 1` (gán cứng trong `pulp.sv`), nên FC bắt đầu fetch ngay.
 2. Boot address mặc định là `0x1A00_0080` (`apb_soc_ctrl.r_bootaddr`). Đây là Boot ROM; RI5CY cộng offset `0x80`.
 3. Boot ROM đọc `pad_bootsel[1:0]` (`REG_BOOTSEL` `0x1A10_40C4`) để chọn nguồn boot: JTAG, SPI flash, HyperFlash… **[TBD: mapping cụ thể nằm trong firmware ROM]**.
-4. FC bật cluster: cấu hình FLL cluster → ghi `CLUSTER_BOOT_ADDR0` (`0x1A10_4080`) → ghi `CLUSTER_CTRL` (`0x1A10_4070`: bit0 `byp`, bit1 `pow`, bit2 `fetch_en`, bit3 `rstn`). Cluster boot tại `BOOT_ADDR = 0x1C00_0000` (L2).
+4. FC bật cluster: cấu hình FLL cluster → ghi `CLUSTER_CTRL` (`0x1A10_4070`: bit0 `byp`, bit1 `pow`, bit3 `rstn`) → ghi `BOOT_ADDR[i]` và `FETCH_EN` của `cluster_control_unit` (`0x1020_0040`, `0x1020_0008`). Bit `fetch_en` (bit2) và `CLUSTER_BOOT_ADDR0/1` của SoC **không được nối** vào cluster (`cluster_domain.sv:287–289`); xem [HDS_08](HDS_08_cluster_control_unit.md). Cluster boot tại `BOOT_ADDR = 0x1C00_0000` (L2).
 
 ## 9. Parameters cấp hệ thống
 
@@ -238,6 +241,7 @@ Thiết kế RTL không có UPF (Unified Power Format). Kiến trúc chuẩn b�
 | O2 | Mapping `bootsel` → boot mode nằm trong boot ROM firmware: **[TBD]** |
 | O3 | Power intent (UPF) chưa có trong repo |
 | O4 | `dma_pe_irq_valid_i` và `pf_evt_valid_i` đang gán `'0` trong `pulp.sv`, tức chưa sử dụng |
+| O5 | Tín hiệu `cluster_fetch_enable` / `cluster_boot_addr` từ SoC không được nối vào cluster (HDS_08 L1) |
 
 ## 12. Glossary
 | Từ | Giải thích |

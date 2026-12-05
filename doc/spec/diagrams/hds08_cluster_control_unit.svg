@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="1100" height="440" fill="#FFFFFF"/>
+<rect x="280" y="20" width="420" height="400" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="490.0" y="37" text-anchor="middle" font-size="12" font-weight="bold">cluster_control_unit</text>
+<rect x="20" y="40" width="220" height="70" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
+<text x="130.0" y="64.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">speriph_slave[0]</text>
+<text x="130.0" y="78.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">0x1020_0000</text>
+<text x="130.0" y="92.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">(XBAR_PERIPH_BUS)</text>
+<rect x="20" y="170" width="220" height="100" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
+<text x="130.0" y="209.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">fetch_en_i = 0</text>
+<text x="130.0" y="223.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">en_sa_boot_i = 0</text>
+<text x="130.0" y="237.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">(tied in cluster_domain)</text>
+<rect x="300" y="60" width="180" height="70" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="390.0" y="85.33333333333333" text-anchor="middle" font-size="10" font-weight="bold">addr[7:6], [5:3]</text>
+<text x="390.0" y="98.33333333333333" text-anchor="middle" font-size="10" font-weight="normal">decoder</text>
+<text x="390.0" y="111.33333333333333" text-anchor="middle" font-size="10" font-weight="normal">gnt = 1, rvalid +1 cycle</text>
+<rect x="300" y="160" width="180" height="100" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="390.0" y="199.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">boot FSM</text>
+<text x="390.0" y="213.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">RESET→BOOT→</text>
+<text x="390.0" y="227.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">WAIT_FETCH→LIMBO</text>
+<rect x="500" y="60" width="180" height="340" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="590.0" y="156.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">Registers</text>
+<text x="590.0" y="170.66666666666666" text-anchor="middle" font-size="11" font-weight="normal"></text>
+<text x="590.0" y="184.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">EOC</text>
+<text x="590.0" y="198.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">FETCH_EN[7:0]</text>
+<text x="590.0" y="212.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">EVENT</text>
+<text x="590.0" y="226.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">HCI_CTRL / HWPE_EN</text>
+<text x="590.0" y="240.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">FREGFILE_DIS</text>
+<text x="590.0" y="254.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">CLUSTER_CG_EN</text>
+<text x="590.0" y="268.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">DBG_RESUME / STATUS</text>
+<text x="590.0" y="282.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">DBG_HALT_MASK</text>
+<text x="590.0" y="296.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">BOOT_ADDR[0..7]</text>
+<text x="590.0" y="310.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">TCDM_ARB_POLICY[1:0]</text>
+<rect x="300" y="290" width="180" height="110" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
+<text x="390.0" y="327.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">debug halt logic</text>
+<text x="390.0" y="341.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">rising edge of</text>
+<text x="390.0" y="355.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">|(halted &amp; mask)</text>
+<text x="390.0" y="369.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ core_halt_o</text>
+<rect x="760" y="30" width="320" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="920.0" y="58.666666666666664" text-anchor="middle" font-size="11" font-weight="bold">fetch_enable_o[8], boot_addr_o[8] → cores</text>
+<rect x="760" y="100" width="320" height="50" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="920.0" y="128.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">eoc_o → SoC / tb</text>
+<rect x="760" y="170" width="320" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="920.0" y="198.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">cluster_cg_en_o → cluster_clock_gate</text>
+<rect x="760" y="240" width="320" height="50" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
+<text x="920.0" y="268.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">hci_ctrl_o, hwpe_en_o, TCDM_arb_policy_o</text>
+<rect x="760" y="310" width="320" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="920.0" y="338.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">fregfile_disable_o → cores (FPU RF)</text>
+<rect x="760" y="380" width="320" height="40" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
+<text x="920.0" y="403.3333333333333" text-anchor="middle" font-size="10" font-weight="bold">core_halt_o / core_resume_o (not connected)</text>
+<polyline points="240,75 300,95" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="240,220 300,210" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="480,95 500,95" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="480,210 500,210" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="680,55 760,55" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
+<polyline points="680,125 760,125" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
+<polyline points="680,195 760,195" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
+<polyline points="680,265 760,265" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
+<polyline points="680,335 760,335" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
+<polyline points="680,390 760,400" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
+</svg>

@@ -10,6 +10,9 @@ Bộ tài liệu này được sinh từ việc phân tích source RTL của `pu
 | [HDS_03_soc_peripherals.md](HDS_03_soc_peripherals.md) | APB peripheral, uDMA, SoC control, timer, event |
 | [HDS_04_cluster.md](HDS_04_cluster.md) | `pulp_cluster` 8 core |
 | [HDS_05_debug.md](HDS_05_debug.md) | JTAG, RISC-V Debug Module |
+| [HDS_06_mchan.md](HDS_06_mchan.md) | Cluster DMA (MCHAN) |
+| [HDS_07_event_unit.md](HDS_07_event_unit.md) | Cluster Event Unit (`event_unit_flex`) |
+| [HDS_08_cluster_control_unit.md](HDS_08_cluster_control_unit.md) | Cluster Control Unit |
 
 ## Sơ đồ
 Thư mục `diagrams/` chứa mỗi sơ đồ ở hai dạng:
