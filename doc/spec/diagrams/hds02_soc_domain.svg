@@ -1,84 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" font-family="Helvetica, Arial, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
 <rect width="1180" height="700" fill="#FFFFFF"/>
-<rect x="10" y="10" width="1160" height="680" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="590.0" y="29" text-anchor="middle" font-size="14" font-weight="bold">pulp_soc</text>
-<rect x="30" y="240" width="1120" height="190" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="590.0" y="257" text-anchor="middle" font-size="12" font-weight="bold">soc_interconnect_wrap</text>
-<rect x="30" y="50" width="260" height="150" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="160.0" y="93.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">fc_subsystem</text>
-<text x="160.0" y="107.66666666666667" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="160.0" y="121.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">CV32E40P (RV32IMC + Zfinx + Xpulp)</text>
-<text x="160.0" y="135.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">or Ibex (CORE_TYPE)</text>
-<text x="160.0" y="149.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">apb_interrupt_cntrl (FC EU)</text>
-<text x="160.0" y="163.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">fc_hwpe (optional)</text>
-<rect x="310" y="50" width="260" height="150" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="440.0" y="93.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">Debug</text>
-<text x="440.0" y="107.66666666666667" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="440.0" y="121.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">dmi_jtag (DTM)</text>
-<text x="440.0" y="135.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">dm_top (Debug Module)</text>
-<text x="440.0" y="149.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">lint_jtag_wrap (PULP TAP)</text>
-<text x="440.0" y="163.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">→ SBA master</text>
-<rect x="590" y="50" width="260" height="150" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="720.0" y="114.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">uDMA subsystem</text>
-<text x="720.0" y="128.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">(in soc_peripherals)</text>
-<text x="720.0" y="142.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">RX / TX L2 masters</text>
-<rect x="870" y="50" width="280" height="150" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="1010.0" y="107.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">axi_cdc_dst  (cluster→SoC)</text>
-<text x="1010.0" y="121.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">axi_cdc_src  (SoC→cluster)</text>
-<text x="1010.0" y="135.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">cdc_fifo_gray_src (events)</text>
-<text x="1010.0" y="149.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">edge_propagator_rx</text>
-<rect x="870" y="280" width="260" height="60" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="1000.0" y="306.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">axi64_2_lint32_wrap</text>
-<text x="1000.0" y="320.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">64-bit AXI → 4× TCDM</text>
-<rect x="50" y="280" width="380" height="60" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="240.0" y="306.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">tcdm_demux (per master)</text>
-<text x="240.0" y="320.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">L2 rules: priv/ROM | interleaved | AXI</text>
-<rect x="50" y="360" width="250" height="50" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="175.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">interleaved_crossbar</text>
-<rect x="320" y="360" width="250" height="50" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="445.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">contiguous_crossbar</text>
-<rect x="590" y="360" width="260" height="50" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="720.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">lint2axi → axi_xbar_intf</text>
-<rect x="870" y="360" width="260" height="50" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="1000.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">axi_to_axi_lite → axi_lite_to_apb</text>
-<rect x="30" y="470" width="270" height="70" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="165.0" y="494.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">l2_ram_multi_bank</text>
-<text x="165.0" y="508.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">4× interleaved bank</text>
-<text x="165.0" y="522.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(4×128 KiB)</text>
-<rect x="320" y="470" width="140" height="70" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="390.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">2× private</text>
-<text x="390.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">bank 32 KiB</text>
-<rect x="470" y="470" width="110" height="70" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="525.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">boot_rom</text>
-<text x="525.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">8K × 32</text>
-<rect x="600" y="470" width="250" height="70" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="725.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">AXI master → cluster</text>
-<text x="725.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(0x1000_0000–0x103F_FFFF)</text>
-<rect x="870" y="470" width="280" height="120" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="1010.0" y="507.3333333333333" text-anchor="middle" font-size="10" font-weight="bold">soc_peripherals</text>
-<text x="1010.0" y="520.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">(periph_bus_wrap APB node)</text>
-<text x="1010.0" y="533.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">FLL if, GPIO, uDMA cfg,</text>
-<text x="1010.0" y="546.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">soc_ctrl, adv_timer, event gen,</text>
-<text x="1010.0" y="559.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">FC EU, timer, HWPE, stdout, DM, dummy</text>
-<rect x="30" y="590" width="550" height="80" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="305.0" y="626.6666666666666" text-anchor="middle" font-size="11" font-weight="bold">soc_clk_rst_gen  +  apb2per (FLL config)</text>
-<text x="305.0" y="640.6666666666666" text-anchor="middle" font-size="11" font-weight="normal">soc_clk / per_clk / cluster_clk, soc_rstn / cluster_rstn</text>
-<rect x="600" y="590" width="250" height="80" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="725.0" y="619.6666666666666" text-anchor="middle" font-size="11" font-weight="bold">Cluster control</text>
-<text x="725.0" y="633.6666666666666" text-anchor="middle" font-size="11" font-weight="normal">fetch_en, boot_addr, pow,</text>
-<text x="725.0" y="647.6666666666666" text-anchor="middle" font-size="11" font-weight="normal">byp, irq, dbg_irq</text>
-<polyline points="160,200 160,280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="440,200 440,280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="720,200 720,280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="1000,200 1000,280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="165,410 165,470" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="390,410 390,470" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="525,410 525,470" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="720,410 720,470" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="1000,410 1000,470" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="240,340 240,360" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="850,385 870,385" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<rect x="838.4" y="376.0" width="43.2" height="16" fill="#FFFFFF" opacity="0.9"/>
-<text x="860.0" y="388.0" text-anchor="middle" font-size="11" fill="#222">periph</text>
+<rect data-box="ps" data-container="1" x="10" y="10" width="1160" height="680" fill="#F2F2F2" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="ps" x="590.0" y="29" text-anchor="middle" font-size="14" font-weight="bold">pulp_soc</text>
+<rect data-box="ico" data-container="1" x="30" y="240" width="1120" height="190" fill="#F2F2F2" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="ico" x="590.0" y="257" text-anchor="middle" font-size="12" font-weight="bold">soc_interconnect_wrap</text>
+<rect data-box="fc" data-container="0" x="30" y="50" width="260" height="150" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="fc" x="160.0" y="93.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">fc_subsystem</text>
+<text data-owner="fc" x="160.0" y="121.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">CV32E40P (RV32IMC + Zfinx + Xpulp)</text>
+<text data-owner="fc" x="160.0" y="135.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">or Ibex (CORE_TYPE)</text>
+<text data-owner="fc" x="160.0" y="149.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">apb_interrupt_cntrl (FC EU)</text>
+<text data-owner="fc" x="160.0" y="163.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">fc_hwpe (optional)</text>
+<rect data-box="dbg" data-container="0" x="310" y="50" width="260" height="150" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="dbg" x="440.0" y="93.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">Debug</text>
+<text data-owner="dbg" x="440.0" y="121.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">dmi_jtag (DTM)</text>
+<text data-owner="dbg" x="440.0" y="135.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">dm_top (Debug Module)</text>
+<text data-owner="dbg" x="440.0" y="149.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">lint_jtag_wrap (PULP TAP)</text>
+<text data-owner="dbg" x="440.0" y="163.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">→ SBA master</text>
+<rect data-box="udma" data-container="0" x="590" y="50" width="260" height="150" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="udma" x="720.0" y="114.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">uDMA subsystem</text>
+<text data-owner="udma" x="720.0" y="128.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">(in soc_peripherals)</text>
+<text data-owner="udma" x="720.0" y="142.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">RX / TX L2 masters</text>
+<rect data-box="cdcm" data-container="0" x="870" y="50" width="280" height="150" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="cdcm" x="1010.0" y="107.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">axi_cdc_dst  (cluster→SoC)</text>
+<text data-owner="cdcm" x="1010.0" y="121.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">axi_cdc_src  (SoC→cluster)</text>
+<text data-owner="cdcm" x="1010.0" y="135.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">cdc_fifo_gray_src (events)</text>
+<text data-owner="cdcm" x="1010.0" y="149.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">edge_propagator_rx</text>
+<rect data-box="a64" data-container="0" x="870" y="280" width="260" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a64" x="1000.0" y="306.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">axi64_2_lint32_wrap</text>
+<text data-owner="a64" x="1000.0" y="320.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">64-bit AXI → 4× TCDM</text>
+<rect data-box="dmx" data-container="0" x="50" y="280" width="800" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="dmx" x="450.0" y="306.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">tcdm_demux (per master)</text>
+<text data-owner="dmx" x="450.0" y="320.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">L2 rules: priv/ROM | interleaved | AXI</text>
+<rect data-box="ilx" data-container="0" x="50" y="360" width="250" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="ilx" x="175.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">interleaved_crossbar</text>
+<rect data-box="ctx" data-container="0" x="320" y="360" width="250" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="ctx" x="445.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">contiguous_crossbar</text>
+<rect data-box="lax" data-container="0" x="590" y="360" width="260" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="lax" x="720.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">lint2axi → axi_xbar_intf</text>
+<rect data-box="a2l" data-container="0" x="870" y="360" width="260" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a2l" x="1000.0" y="388.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">axi_to_axi_lite → axi_lite_to_apb</text>
+<rect data-box="l2i" data-container="0" x="30" y="470" width="270" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="l2i" x="165.0" y="494.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">l2_ram_multi_bank</text>
+<text data-owner="l2i" x="165.0" y="508.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">4× interleaved bank</text>
+<text data-owner="l2i" x="165.0" y="522.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(4×128 KiB)</text>
+<rect data-box="l2p" data-container="0" x="320" y="470" width="140" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="l2p" x="390.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">2× private</text>
+<text data-owner="l2p" x="390.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">bank 32 KiB</text>
+<rect data-box="rom" data-container="0" x="470" y="470" width="110" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="rom" x="525.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">boot_rom</text>
+<text data-owner="rom" x="525.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">8K × 32</text>
+<rect data-box="axo" data-container="0" x="600" y="470" width="250" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="axo" x="725.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">AXI master → cluster</text>
+<text data-owner="axo" x="725.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(0x1000_0000–0x103F_FFFF)</text>
+<rect data-box="per" data-container="0" x="870" y="470" width="280" height="120" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="per" x="1010.0" y="507.3333333333333" text-anchor="middle" font-size="10" font-weight="bold">soc_peripherals</text>
+<text data-owner="per" x="1010.0" y="520.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">(periph_bus_wrap APB node)</text>
+<text data-owner="per" x="1010.0" y="533.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">FLL if, GPIO, uDMA cfg,</text>
+<text data-owner="per" x="1010.0" y="546.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">soc_ctrl, adv_timer, event gen,</text>
+<text data-owner="per" x="1010.0" y="559.3333333333333" text-anchor="middle" font-size="10" font-weight="normal">FC EU, timer, HWPE, stdout, DM, dummy</text>
+<rect data-box="crg" data-container="0" x="30" y="590" width="550" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="crg" x="305.0" y="626.6666666666666" text-anchor="middle" font-size="11" font-weight="bold">soc_clk_rst_gen  +  apb2per (FLL config)</text>
+<text data-owner="crg" x="305.0" y="640.6666666666666" text-anchor="middle" font-size="11" font-weight="normal">soc_clk / per_clk / cluster_clk, soc_rstn / cluster_rstn</text>
+<rect data-box="cle" data-container="0" x="600" y="590" width="250" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="cle" x="725.0" y="619.6666666666666" text-anchor="middle" font-size="11" font-weight="bold">Cluster control</text>
+<text data-owner="cle" x="725.0" y="633.6666666666666" text-anchor="middle" font-size="11" font-weight="normal">fetch_en, boot_addr, pow,</text>
+<text data-owner="cle" x="725.0" y="647.6666666666666" text-anchor="middle" font-size="11" font-weight="normal">byp, irq, dbg_irq</text>
+<polyline data-edge="0" points="160,200 160,280" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="1" points="440,200 440,280" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="2" points="720,200 720,280" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="3" points="1000,200 1000,280" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="4" points="165,410 165,470" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="5" points="390,410 390,470" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="6" points="525,410 525,470" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="7" points="720,410 720,470" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="8" points="1000,410 1000,470" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="9" points="175,340 175,360" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="10" points="445,340 445,360" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="11" points="720,340 720,360" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="12" points="850,385 870,385" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<rect data-lblbg="12" x="838.4" y="341" width="43.2" height="15" fill="#FFFFFF"/>
+<text data-label="12" x="860" y="353" text-anchor="middle" font-size="11" fill="#000">periph</text>
 </svg>

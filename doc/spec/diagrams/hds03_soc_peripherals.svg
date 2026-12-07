@@ -1,102 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" font-family="Helvetica, Arial, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
 <rect width="1160" height="600" fill="#FFFFFF"/>
-<rect x="20" y="220" width="760" height="360" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="400.0" y="237" text-anchor="middle" font-size="12" font-weight="bold">udma_subsystem</text>
-<rect x="20" y="20" width="1120" height="50" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="580.0" y="49.0" text-anchor="middle" font-size="12" font-weight="bold">APB node  (periph_bus_wrap, 1A10_0000 – 1A12_0008)</text>
-<rect x="20.0" y="110" width="96" height="60" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="68.0" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">FLL if</text>
-<text x="68.0" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_0000</text>
-<rect x="122.4" y="110" width="96" height="60" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="170.4" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">GPIO</text>
-<text x="170.4" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_1000</text>
-<rect x="224.8" y="110" width="96" height="60" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="272.8" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">uDMA cfg</text>
-<text x="272.8" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_2000</text>
-<rect x="327.20000000000005" y="110" width="96" height="60" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="375.20000000000005" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">SoC ctrl</text>
-<text x="375.20000000000005" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_4000</text>
-<rect x="429.6" y="110" width="96" height="60" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="477.6" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">ADV timer</text>
-<text x="477.6" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_5000</text>
-<rect x="532.0" y="110" width="96" height="60" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="580.0" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Event gen</text>
-<text x="580.0" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_6000</text>
-<rect x="634.4000000000001" y="110" width="96" height="60" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="682.4000000000001" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">FC EU</text>
-<text x="682.4000000000001" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_9000</text>
-<rect x="736.8000000000001" y="110" width="96" height="60" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="784.8000000000001" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Timer</text>
-<text x="784.8000000000001" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_B000</text>
-<rect x="839.2" y="110" width="96" height="60" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="887.2" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">FC HWPE</text>
-<text x="887.2" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_C000</text>
-<rect x="941.6" y="110" width="96" height="60" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="989.6" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Stdout</text>
-<text x="989.6" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_F000</text>
-<rect x="1044.0" y="110" width="96" height="60" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="1092.0" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Debug</text>
-<text x="1092.0" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A11_0000</text>
-<rect x="40" y="260" width="260" height="150" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="170.0" y="310.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">udma_core</text>
-<text x="170.0" y="324.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">RX/TX channel arbiter</text>
-<text x="170.0" y="338.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">per-channel addr/size/cfg</text>
-<text x="170.0" y="352.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">L2 RX port, L2 TX port</text>
-<text x="170.0" y="366.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">TRANS_SIZE = 20 bit</text>
-<rect x="320" y="260" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="390.0" y="286.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">UART ×1</text>
-<rect x="470" y="260" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="540.0" y="286.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">QSPI master ×1</text>
-<rect x="620" y="260" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="690.0" y="286.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">I2C ×2</text>
-<rect x="320" y="315" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="390.0" y="341.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">SDIO ×1</text>
-<rect x="470" y="315" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="540.0" y="341.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">I2S ×1</text>
-<rect x="620" y="315" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="690.0" y="341.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">Camera ×1</text>
-<rect x="320" y="370" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="390.0" y="396.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">Filter ×1</text>
-<rect x="470" y="370" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="540.0" y="396.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">HyperBus ×1 (8 ch)</text>
-<rect x="620" y="370" width="140" height="45" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="690.0" y="396.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">Ext per (opt)</text>
-<rect x="40" y="450" width="260" height="50" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="170.0" y="471.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">L2 via SoC interconnect</text>
-<text x="170.0" y="485.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(tcdm_udma_rx / tcdm_udma_tx)</text>
-<rect x="320" y="450" width="440" height="110" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="540.0" y="487.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">Events</text>
-<text x="540.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">per-channel RX/TX done + peripheral events</text>
-<text x="540.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ soc_event_generator → FC EU / cluster</text>
-<text x="540.0" y="529.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(async event FIFO)</text>
-<rect x="820" y="220" width="320" height="160" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="980.0" y="268.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">soc_event_generator</text>
-<text x="980.0" y="282.6666666666667" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="980.0" y="296.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">event FIFO + arbiter</text>
-<text x="980.0" y="310.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">SW events, timer events</text>
-<text x="980.0" y="324.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ FC (APB EU irq)</text>
-<text x="980.0" y="338.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ cluster event bus</text>
-<rect x="820" y="400" width="320" height="180" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="980.0" y="451.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">apb_soc_ctrl</text>
-<text x="980.0" y="465.6666666666667" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="980.0" y="479.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">INFO, BOOTADDR, FETCHEN</text>
-<text x="980.0" y="493.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">PADFUN0..3, PADCFG0..15</text>
-<text x="980.0" y="507.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">JTAGREG, CORESTATUS (EOC)</text>
-<text x="980.0" y="521.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">BOOTSEL, CLKSEL</text>
-<text x="980.0" y="535.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">CLUSTER_CTRL / IRQ / BOOT_ADDR</text>
-<polyline points="68.0,70 68.0,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="170.4,70 170.4,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="272.8,70 272.8,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="375.20000000000005,70 375.20000000000005,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="477.6,70 477.6,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="580.0,70 580.0,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="682.4000000000001,70 682.4000000000001,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="784.8000000000001,70 784.8000000000001,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="887.2,70 887.2,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="989.6,70 989.6,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="1092.0,70 1092.0,110" fill="none" stroke="#333" stroke-width="1" marker-end="url(#a)"/>
-<polyline points="170,410 170,450" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-<polyline points="300,335 320,335" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-<polyline points="760,505 820,300" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect data-box="ud" data-container="1" x="20" y="220" width="760" height="360" fill="#F2F2F2" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="ud" x="400.0" y="237" text-anchor="middle" font-size="12" font-weight="bold">udma_subsystem</text>
+<rect data-box="apb" data-container="0" x="20" y="20" width="1120" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="apb" x="580.0" y="49.0" text-anchor="middle" font-size="12" font-weight="bold">APB node  (periph_bus_wrap, 1A10_0000 – 1A12_0008)</text>
+<rect data-box="p0" data-container="0" x="20.0" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p0" x="68.0" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">FLL if</text>
+<text data-owner="p0" x="68.0" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_0000</text>
+<rect data-box="p1" data-container="0" x="122.4" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p1" x="170.4" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">GPIO</text>
+<text data-owner="p1" x="170.4" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_1000</text>
+<rect data-box="p2" data-container="0" x="224.8" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p2" x="272.8" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">uDMA cfg</text>
+<text data-owner="p2" x="272.8" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_2000</text>
+<rect data-box="p3" data-container="0" x="327.20000000000005" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p3" x="375.20000000000005" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">SoC ctrl</text>
+<text data-owner="p3" x="375.20000000000005" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_4000</text>
+<rect data-box="p4" data-container="0" x="429.6" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p4" x="477.6" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">ADV timer</text>
+<text data-owner="p4" x="477.6" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_5000</text>
+<rect data-box="p5" data-container="0" x="532.0" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p5" x="580.0" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Event gen</text>
+<text data-owner="p5" x="580.0" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_6000</text>
+<rect data-box="p6" data-container="0" x="634.4000000000001" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p6" x="682.4000000000001" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">FC EU</text>
+<text data-owner="p6" x="682.4000000000001" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_9000</text>
+<rect data-box="p7" data-container="0" x="736.8000000000001" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p7" x="784.8000000000001" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Timer</text>
+<text data-owner="p7" x="784.8000000000001" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_B000</text>
+<rect data-box="p8" data-container="0" x="839.2" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p8" x="887.2" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">FC HWPE</text>
+<text data-owner="p8" x="887.2" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_C000</text>
+<rect data-box="p9" data-container="0" x="941.6" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p9" x="989.6" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Stdout</text>
+<text data-owner="p9" x="989.6" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A10_F000</text>
+<rect data-box="p10" data-container="0" x="1044.0" y="110" width="96" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="p10" x="1092.0" y="136.83333333333334" text-anchor="middle" font-size="10" font-weight="bold">Debug</text>
+<text data-owner="p10" x="1092.0" y="149.83333333333334" text-anchor="middle" font-size="10" font-weight="normal">1A11_0000</text>
+<rect data-box="core" data-container="0" x="40" y="260" width="260" height="150" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="core" x="170.0" y="310.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">udma_core</text>
+<text data-owner="core" x="170.0" y="324.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">RX/TX channel arbiter</text>
+<text data-owner="core" x="170.0" y="338.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">per-channel addr/size/cfg</text>
+<text data-owner="core" x="170.0" y="352.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">L2 RX port, L2 TX port</text>
+<text data-owner="core" x="170.0" y="366.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">TRANS_SIZE = 20 bit</text>
+<rect data-box="c0" data-container="0" x="320" y="260" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c0" x="390.0" y="286.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">UART ×1</text>
+<rect data-box="c1" data-container="0" x="470" y="260" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c1" x="540.0" y="286.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">QSPI master ×1</text>
+<rect data-box="c2" data-container="0" x="620" y="260" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c2" x="690.0" y="286.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">I2C ×2</text>
+<rect data-box="c3" data-container="0" x="320" y="315" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c3" x="390.0" y="341.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">SDIO ×1</text>
+<rect data-box="c4" data-container="0" x="470" y="315" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c4" x="540.0" y="341.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">I2S ×1</text>
+<rect data-box="c5" data-container="0" x="620" y="315" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c5" x="690.0" y="341.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">Camera ×1</text>
+<rect data-box="c6" data-container="0" x="320" y="370" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c6" x="390.0" y="396.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">Filter ×1</text>
+<rect data-box="c7" data-container="0" x="470" y="370" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c7" x="540.0" y="396.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">HyperBus ×1 (8 ch)</text>
+<rect data-box="c8" data-container="0" x="620" y="370" width="140" height="45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="c8" x="690.0" y="396.1666666666667" text-anchor="middle" font-size="11" font-weight="bold">Ext per (opt)</text>
+<rect data-box="l2" data-container="0" x="40" y="450" width="260" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="l2" x="170.0" y="471.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">L2 via SoC interconnect</text>
+<text data-owner="l2" x="170.0" y="485.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(tcdm_udma_rx / tcdm_udma_tx)</text>
+<rect data-box="ev" data-container="0" x="320" y="450" width="440" height="110" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="ev" x="540.0" y="487.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">Events</text>
+<text data-owner="ev" x="540.0" y="501.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">per-channel RX/TX done + peripheral events</text>
+<text data-owner="ev" x="540.0" y="515.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ soc_event_generator → FC EU / cluster</text>
+<text data-owner="ev" x="540.0" y="529.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">(async event FIFO)</text>
+<rect data-box="sevt" data-container="0" x="820" y="220" width="320" height="160" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="sevt" x="980.0" y="268.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">soc_event_generator</text>
+<text data-owner="sevt" x="980.0" y="296.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">event FIFO + arbiter</text>
+<text data-owner="sevt" x="980.0" y="310.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">SW events, timer events</text>
+<text data-owner="sevt" x="980.0" y="324.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ FC (APB EU irq)</text>
+<text data-owner="sevt" x="980.0" y="338.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ cluster event bus</text>
+<rect data-box="sctl" data-container="0" x="820" y="400" width="320" height="180" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="sctl" x="980.0" y="451.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">apb_soc_ctrl</text>
+<text data-owner="sctl" x="980.0" y="479.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">INFO, BOOTADDR, FETCHEN</text>
+<text data-owner="sctl" x="980.0" y="493.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">PADFUN0..3, PADCFG0..15</text>
+<text data-owner="sctl" x="980.0" y="507.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">JTAGREG, CORESTATUS (EOC)</text>
+<text data-owner="sctl" x="980.0" y="521.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">BOOTSEL, CLKSEL</text>
+<text data-owner="sctl" x="980.0" y="535.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">CLUSTER_CTRL / IRQ / BOOT_ADDR</text>
+<polyline data-edge="0" points="68.0,70 68.0,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="1" points="170.4,70 170.4,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="2" points="272.8,70 272.8,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="3" points="375.20000000000005,70 375.20000000000005,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="4" points="477.6,70 477.6,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="5" points="580.0,70 580.0,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="6" points="682.4000000000001,70 682.4000000000001,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="7" points="784.8000000000001,70 784.8000000000001,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="8" points="887.2,70 887.2,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="9" points="989.6,70 989.6,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="10" points="1092.0,70 1092.0,110" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<polyline data-edge="11" points="170,410 170,450" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline data-edge="12" points="300,335 320,335" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline data-edge="13" points="760,505 820,300" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
 </svg>

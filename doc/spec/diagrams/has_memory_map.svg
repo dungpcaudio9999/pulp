@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" font-family="Helvetica, Arial, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
 <rect width="760" height="640" fill="#FFFFFF"/>
-<rect x="10" y="10" width="740" height="30" rx="6" fill="#F5F5F5" stroke="#666666" stroke-width="2"/>
-<text x="380.0" y="29.666666666666668" text-anchor="middle" font-size="14" font-weight="bold">PULP system memory map (32-bit address space)</text>
-<rect x="20" y="60" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="89.0" text-anchor="middle" font-size="12" font-weight="bold">0x0000_0000</text>
-<rect x="190" y="60" width="550" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="465.0" y="89.0" text-anchor="middle" font-size="12" font-weight="bold">Cluster alias (0x0000_0000–0x003F_FFFF)</text>
-<rect x="20" y="122" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="151.0" text-anchor="middle" font-size="12" font-weight="bold">0x1000_0000</text>
-<rect x="190" y="122" width="550" height="50" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="465.0" y="151.0" text-anchor="middle" font-size="12" font-weight="bold">Cluster TCDM L1 64 KiB (0x1000_0000)</text>
-<rect x="20" y="184" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="213.0" text-anchor="middle" font-size="12" font-weight="bold">0x1020_0000</text>
-<rect x="190" y="184" width="550" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="465.0" y="213.0" text-anchor="middle" font-size="12" font-weight="bold">Cluster peripherals (0x1020_0000–0x1020_3FFF)</text>
-<rect x="20" y="246" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="275.0" text-anchor="middle" font-size="12" font-weight="bold">0x1A00_0000</text>
-<rect x="190" y="246" width="550" height="50" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="465.0" y="275.0" text-anchor="middle" font-size="12" font-weight="bold">Boot ROM (0x1A00_0000–0x1A03_FFFF)</text>
-<rect x="20" y="308" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="337.0" text-anchor="middle" font-size="12" font-weight="bold">0x1A10_0000</text>
-<rect x="190" y="308" width="550" height="50" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="465.0" y="337.0" text-anchor="middle" font-size="12" font-weight="bold">SoC APB peripherals (0x1A10_0000–0x1A12_0008)</text>
-<rect x="20" y="370" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="399.0" text-anchor="middle" font-size="12" font-weight="bold">0x1A11_0000</text>
-<rect x="190" y="370" width="550" height="50" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="465.0" y="399.0" text-anchor="middle" font-size="12" font-weight="bold">Debug Module (0x1A11_0000–0x1A11_FFFF)</text>
-<rect x="20" y="432" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="461.0" text-anchor="middle" font-size="12" font-weight="bold">0x1C00_0000</text>
-<rect x="190" y="432" width="550" height="50" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="465.0" y="461.0" text-anchor="middle" font-size="12" font-weight="bold">L2 private bank 0 – 32 KiB</text>
-<rect x="20" y="494" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="523.0" text-anchor="middle" font-size="12" font-weight="bold">0x1C00_8000</text>
-<rect x="190" y="494" width="550" height="50" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="465.0" y="523.0" text-anchor="middle" font-size="12" font-weight="bold">L2 private bank 1 – 32 KiB</text>
-<rect x="20" y="556" width="150" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="95.0" y="585.0" text-anchor="middle" font-size="12" font-weight="bold">0x1C01_0000</text>
-<rect x="190" y="556" width="550" height="50" rx="6" fill="#FFF2CC" stroke="#D6B656" stroke-width="2"/>
-<text x="465.0" y="585.0" text-anchor="middle" font-size="12" font-weight="bold">L2 interleaved – 512 KiB (to 0x1C08_FFFF)</text>
+<rect data-box="t" data-container="0" x="10" y="10" width="740" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="t" x="380.0" y="29.666666666666668" text-anchor="middle" font-size="14" font-weight="bold">PULP system memory map (32-bit address space)</text>
+<rect data-box="a0" data-container="0" x="20" y="60" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a0" x="95.0" y="89.0" text-anchor="middle" font-size="12" font-weight="bold">0x0000_0000</text>
+<rect data-box="r0" data-container="0" x="190" y="60" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r0" x="465.0" y="89.0" text-anchor="middle" font-size="12" font-weight="bold">Cluster alias (0x0000_0000–0x003F_FFFF)</text>
+<rect data-box="a1" data-container="0" x="20" y="122" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a1" x="95.0" y="151.0" text-anchor="middle" font-size="12" font-weight="bold">0x1000_0000</text>
+<rect data-box="r1" data-container="0" x="190" y="122" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r1" x="465.0" y="151.0" text-anchor="middle" font-size="12" font-weight="bold">Cluster TCDM L1 64 KiB (0x1000_0000)</text>
+<rect data-box="a2" data-container="0" x="20" y="184" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a2" x="95.0" y="213.0" text-anchor="middle" font-size="12" font-weight="bold">0x1020_0000</text>
+<rect data-box="r2" data-container="0" x="190" y="184" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r2" x="465.0" y="213.0" text-anchor="middle" font-size="12" font-weight="bold">Cluster peripherals (0x1020_0000–0x1020_3FFF)</text>
+<rect data-box="a3" data-container="0" x="20" y="246" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a3" x="95.0" y="275.0" text-anchor="middle" font-size="12" font-weight="bold">0x1A00_0000</text>
+<rect data-box="r3" data-container="0" x="190" y="246" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r3" x="465.0" y="275.0" text-anchor="middle" font-size="12" font-weight="bold">Boot ROM (0x1A00_0000–0x1A03_FFFF)</text>
+<rect data-box="a4" data-container="0" x="20" y="308" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a4" x="95.0" y="337.0" text-anchor="middle" font-size="12" font-weight="bold">0x1A10_0000</text>
+<rect data-box="r4" data-container="0" x="190" y="308" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r4" x="465.0" y="337.0" text-anchor="middle" font-size="12" font-weight="bold">SoC APB peripherals (0x1A10_0000–0x1A12_0008)</text>
+<rect data-box="a5" data-container="0" x="20" y="370" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a5" x="95.0" y="399.0" text-anchor="middle" font-size="12" font-weight="bold">0x1A11_0000</text>
+<rect data-box="r5" data-container="0" x="190" y="370" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r5" x="465.0" y="399.0" text-anchor="middle" font-size="12" font-weight="bold">Debug Module (0x1A11_0000–0x1A11_FFFF)</text>
+<rect data-box="a6" data-container="0" x="20" y="432" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a6" x="95.0" y="461.0" text-anchor="middle" font-size="12" font-weight="bold">0x1C00_0000</text>
+<rect data-box="r6" data-container="0" x="190" y="432" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r6" x="465.0" y="461.0" text-anchor="middle" font-size="12" font-weight="bold">L2 private bank 0 – 32 KiB</text>
+<rect data-box="a7" data-container="0" x="20" y="494" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a7" x="95.0" y="523.0" text-anchor="middle" font-size="12" font-weight="bold">0x1C00_8000</text>
+<rect data-box="r7" data-container="0" x="190" y="494" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r7" x="465.0" y="523.0" text-anchor="middle" font-size="12" font-weight="bold">L2 private bank 1 – 32 KiB</text>
+<rect data-box="a8" data-container="0" x="20" y="556" width="150" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="a8" x="95.0" y="585.0" text-anchor="middle" font-size="12" font-weight="bold">0x1C01_0000</text>
+<rect data-box="r8" data-container="0" x="190" y="556" width="550" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="r8" x="465.0" y="585.0" text-anchor="middle" font-size="12" font-weight="bold">L2 interleaved – 512 KiB (to 0x1C08_FFFF)</text>
 </svg>

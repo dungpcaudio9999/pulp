@@ -50,7 +50,7 @@ Cluster Control Unit (CCU) là slave 0 của periph xbar trong cluster (`0x1020_
 
 ## 3. Block diagram
 
-![HDS-08](diagrams/hds08_cluster_control_unit.svg)
+![Sơ đồ khối cluster_control_unit](diagrams/hds08_cluster_control_unit.svg)
 
 *Nguồn: [diagrams/hds08_cluster_control_unit.drawio](diagrams/hds08_cluster_control_unit.drawio)*
 

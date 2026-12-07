@@ -1,61 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="460" viewBox="0 0 1120 460" font-family="Helvetica, Arial, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="460" viewBox="0 0 1120 460" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
 <rect width="1120" height="460" fill="#FFFFFF"/>
-<rect x="20" y="70" width="110" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="75.0" y="91.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">pad TDI</text>
-<text x="75.0" y="105.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">TCK TMS TRST</text>
-<rect x="170" y="50" width="230" height="90" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="285.0" y="91.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">TAP #1: dmi_jtag (DTM)</text>
-<text x="285.0" y="105.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">IDCODE 0x249511C3</text>
-<rect x="170" y="220" width="230" height="90" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="285.0" y="254.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">TAP #2: jtag_tap_top</text>
-<text x="285.0" y="268.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">(tap_top, jtag_pulp)</text>
-<text x="285.0" y="282.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">confreg[8:0], memory chain</text>
-<rect x="20" y="240" width="110" height="50" rx="6" fill="#FFFFFF" stroke="#999999" stroke-width="2"/>
-<text x="75.0" y="268.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">pad TDO</text>
-<rect x="450" y="30" width="260" height="140" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="580.0" y="68.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">dm_top (riscv-dbg 0.4.1)</text>
-<text x="580.0" y="82.66666666666667" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="580.0" y="96.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">DMI regs, abstract cmd,</text>
-<text x="580.0" y="110.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">program buffer</text>
-<text x="580.0" y="124.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">slave @ 0x1A11_0000</text>
-<text x="580.0" y="138.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">SBA master</text>
-<rect x="450" y="220" width="260" height="90" rx="6" fill="#E6E6E6" stroke="#4D4D4D" stroke-width="2"/>
-<text x="580.0" y="254.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">lint_jtag_wrap</text>
-<text x="580.0" y="268.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">(adv_dbg_if)</text>
-<text x="580.0" y="282.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">JTAG → TCDM master</text>
-<rect x="450" y="360" width="260" height="70" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="580.0" y="391.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">tcdm_arbiter_2x1</text>
-<text x="580.0" y="405.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">fixed prio: bus_0 (PULP TAP) &gt; bus_1 (SBA)</text>
-<rect x="780" y="30" width="320" height="60" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="940.0" y="63.666666666666664" text-anchor="middle" font-size="11" font-weight="bold">FC core: debug_req[0x3E0]</text>
-<rect x="780" y="110" width="320" height="60" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="940.0" y="143.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">cluster core 0..7: dbg_irq_valid</text>
-<rect x="780" y="360" width="320" height="70" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="940.0" y="391.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">SoC interconnect (tcdm_debug)</text>
-<text x="940.0" y="405.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">L2 / APB / cluster</text>
-<rect x="780" y="220" width="320" height="90" rx="6" fill="#F8CECC" stroke="#B85450" stroke-width="2"/>
-<text x="940.0" y="261.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">confreg[7:0] ↔ apb_soc_ctrl.JTAGREG</text>
-<text x="940.0" y="275.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">confreg[8] → sel_fll_clk (FLL bypass)</text>
-<polyline points="130,95 170,95" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<rect x="137.7" y="86.0" width="24.6" height="16" fill="#FFFFFF" opacity="0.9"/>
-<text x="150.0" y="98.0" text-anchor="middle" font-size="11" fill="#222">TDI</text>
-<polyline points="285,140 285,220" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<rect x="263.4" y="171.0" width="43.2" height="16" fill="#FFFFFF" opacity="0.9"/>
-<text x="285.0" y="183.0" text-anchor="middle" font-size="11" fill="#222">int_td</text>
-<polyline points="170,265 130,265" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<rect x="137.7" y="256.0" width="24.6" height="16" fill="#FFFFFF" opacity="0.9"/>
-<text x="150.0" y="268.0" text-anchor="middle" font-size="11" fill="#222">TDO</text>
-<polyline points="400,95 450,95" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<rect x="412.7" y="86.0" width="24.6" height="16" fill="#FFFFFF" opacity="0.9"/>
-<text x="425.0" y="98.0" text-anchor="middle" font-size="11" fill="#222">DMI</text>
-<polyline points="710,60 780,60" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="710,140 780,140" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="400,265 450,265" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="400,235 425,235 425,200 760,200 760,245 780,245" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-<polyline points="580,310 580,360" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<rect x="561.5" y="326.0" width="37.0" height="16" fill="#FFFFFF" opacity="0.9"/>
-<text x="580.0" y="338.0" text-anchor="middle" font-size="11" fill="#222">bus_0</text>
-<polyline points="730,170 730,340 690,340 690,360" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#a)"/>
-<polyline points="710,395 780,395" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect data-box="tdi" data-container="0" x="20" y="70" width="110" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="tdi" x="75.0" y="91.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">pad TDI</text>
+<text data-owner="tdi" x="75.0" y="105.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">TCK TMS TRST</text>
+<rect data-box="dtm" data-container="0" x="170" y="50" width="230" height="90" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="dtm" x="285.0" y="91.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">TAP #1: dmi_jtag (DTM)</text>
+<text data-owner="dtm" x="285.0" y="105.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">IDCODE 0x249511C3</text>
+<rect data-box="tap" data-container="0" x="170" y="220" width="230" height="90" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="tap" x="285.0" y="254.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">TAP #2: jtag_tap_top</text>
+<text data-owner="tap" x="285.0" y="268.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">(tap_top, jtag_pulp)</text>
+<text data-owner="tap" x="285.0" y="282.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">confreg[8:0], memory chain</text>
+<rect data-box="tdo" data-container="0" x="20" y="240" width="110" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="tdo" x="75.0" y="268.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">pad TDO</text>
+<rect data-box="dm" data-container="0" x="450" y="30" width="260" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="dm" x="580.0" y="68.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">dm_top (riscv-dbg 0.4.1)</text>
+<text data-owner="dm" x="580.0" y="96.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">DMI regs, abstract cmd,</text>
+<text data-owner="dm" x="580.0" y="110.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">program buffer</text>
+<text data-owner="dm" x="580.0" y="124.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">slave @ 0x1A11_0000</text>
+<text data-owner="dm" x="580.0" y="138.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">SBA master</text>
+<rect data-box="lj" data-container="0" x="450" y="220" width="260" height="90" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="lj" x="580.0" y="254.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">lint_jtag_wrap</text>
+<text data-owner="lj" x="580.0" y="268.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">(adv_dbg_if)</text>
+<text data-owner="lj" x="580.0" y="282.66666666666663" text-anchor="middle" font-size="11" font-weight="normal">JTAG → TCDM master</text>
+<rect data-box="arb" data-container="0" x="450" y="360" width="260" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="arb" x="580.0" y="391.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">tcdm_arbiter_2x1</text>
+<text data-owner="arb" x="580.0" y="405.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">fixed prio: bus_0 (PULP TAP) &gt; bus_1 (SBA)</text>
+<rect data-box="fc" data-container="0" x="780" y="30" width="320" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="fc" x="940.0" y="63.666666666666664" text-anchor="middle" font-size="11" font-weight="bold">FC core: debug_req[0x3E0]</text>
+<rect data-box="cl" data-container="0" x="780" y="110" width="320" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="cl" x="940.0" y="143.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">cluster core 0..7: dbg_irq_valid</text>
+<rect data-box="ico" data-container="0" x="780" y="360" width="320" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="ico" x="940.0" y="391.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">SoC interconnect (tcdm_debug)</text>
+<text data-owner="ico" x="940.0" y="405.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">L2 / APB / cluster</text>
+<rect data-box="sc" data-container="0" x="780" y="220" width="320" height="90" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="sc" x="940.0" y="261.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">confreg[7:0] ↔ apb_soc_ctrl.JTAGREG</text>
+<text data-owner="sc" x="940.0" y="275.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">confreg[8] → sel_fll_clk (FLL bypass)</text>
+<polyline data-edge="0" points="130,95 170,95" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<rect data-lblbg="0" x="137.7" y="75.0" width="24.6" height="15" fill="#FFFFFF"/>
+<text data-label="0" x="150.0" y="87.0" text-anchor="middle" font-size="11" fill="#000">TDI</text>
+<polyline data-edge="1" points="285,140 285,220" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<rect data-lblbg="1" x="263.4" y="172.0" width="43.2" height="15" fill="#FFFFFF"/>
+<text data-label="1" x="285.0" y="184.0" text-anchor="middle" font-size="11" fill="#000">int_td</text>
+<polyline data-edge="2" points="170,265 130,265" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<rect data-lblbg="2" x="137.7" y="245.0" width="24.6" height="15" fill="#FFFFFF"/>
+<text data-label="2" x="150.0" y="257.0" text-anchor="middle" font-size="11" fill="#000">TDO</text>
+<polyline data-edge="3" points="400,95 450,95" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<rect data-lblbg="3" x="412.7" y="75.0" width="24.6" height="15" fill="#FFFFFF"/>
+<text data-label="3" x="425.0" y="87.0" text-anchor="middle" font-size="11" fill="#000">DMI</text>
+<polyline data-edge="4" points="710,60 780,60" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="5" points="710,140 780,140" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="6" points="400,265 450,265" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="7" points="400,235 425,235 425,200 760,200 760,245 780,245" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline data-edge="8" points="580,310 580,360" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<rect data-lblbg="8" x="561.5" y="327.0" width="37.0" height="15" fill="#FFFFFF"/>
+<text data-label="8" x="580.0" y="339.0" text-anchor="middle" font-size="11" fill="#000">bus_0</text>
+<polyline data-edge="9" points="730,170 730,340 690,340 690,360" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<polyline data-edge="10" points="710,395 780,395" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
 </svg>

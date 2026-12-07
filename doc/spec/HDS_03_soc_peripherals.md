@@ -44,7 +44,7 @@
 
 ## 3. Block diagram
 
-![HDS-03](diagrams/hds03_soc_peripherals.svg)
+![Sơ đồ khối SoC peripherals và uDMA](diagrams/hds03_soc_peripherals.svg)
 
 *Nguồn: [diagrams/hds03_soc_peripherals.drawio](diagrams/hds03_soc_peripherals.drawio)*
 

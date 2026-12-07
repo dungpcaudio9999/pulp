@@ -1,60 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" font-family="Helvetica, Arial, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
 <rect width="1160" height="600" fill="#FFFFFF"/>
-<rect x="10" y="10" width="1140" height="580" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="580.0" y="29" text-anchor="middle" font-size="14" font-weight="bold">event_unit_top (event_unit_flex 1.4.1)</text>
-<rect x="30" y="60" width="270" height="70" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="165.0" y="91.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">speriph_slave (0x1020_0800)</text>
-<text x="165.0" y="105.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ periph_FIFO_id (pipeline)</text>
-<rect x="30" y="150" width="270" height="70" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="165.0" y="181.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">eu_direct_link[8]</text>
-<text x="165.0" y="195.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">(core demux 0x1020_7C00)</text>
-<rect x="330" y="60" width="250" height="160" rx="6" fill="#E1D5E7" stroke="#9673A6" stroke-width="2"/>
-<text x="455.0" y="115.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">event_unit_interface_mux</text>
-<text x="455.0" y="129.66666666666669" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="455.0" y="143.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">addr[10:7] → core / barrier /</text>
-<text x="455.0" y="157.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">SW trig / SoC FIFO</text>
-<text x="455.0" y="171.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">barrier arb: ff1 (fixed prio)</text>
-<rect x="620" y="60" width="250" height="230" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="745.0" y="115.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">event_unit_core × 8</text>
-<text x="745.0" y="129.66666666666669" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="745.0" y="143.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">event_mask, irq_mask</text>
-<text x="745.0" y="157.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">event_buffer (32 bit)</text>
-<text x="745.0" y="171.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">sw_events_mask</text>
-<text x="745.0" y="185.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">clock FSM:</text>
-<text x="745.0" y="199.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">ACTIVE / SLEEP /</text>
-<text x="745.0" y="213.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">IRQ_WHILE_SLEEP</text>
-<text x="745.0" y="227.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">→ core_clock_en_o</text>
-<text x="745.0" y="241.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">→ irq_req / irq_id</text>
-<rect x="330" y="250" width="250" height="60" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="455.0" y="276.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">hw_barrier_unit × 8</text>
-<text x="455.0" y="290.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">trigger / target mask</text>
-<rect x="330" y="330" width="250" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="455.0" y="358.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">hw_mutex_unit × 1 (32-bit msg)</text>
-<rect x="330" y="400" width="250" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="455.0" y="428.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">hw_dispatch (FIFO 8)</text>
-<rect x="330" y="470" width="250" height="50" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="455.0" y="498.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">interc_sw_evt_trig (8 SW event)</text>
-<rect x="620" y="330" width="250" height="70" rx="6" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
-<text x="745.0" y="361.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">soc_periph_fifo (depth 8)</text>
-<text x="745.0" y="375.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">← SoC event 8-bit (CDC FIFO)</text>
-<rect x="620" y="420" width="250" height="100" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="745.0" y="459.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">cluster_event_map</text>
-<text x="745.0" y="473.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">DMA, timer, HWPE, cluster evt</text>
-<text x="745.0" y="487.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ 32-bit event line / core</text>
-<rect x="910" y="60" width="220" height="230" rx="6" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
-<text x="1020.0" y="143.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">8 × RISC-V core</text>
-<text x="1020.0" y="157.66666666666666" text-anchor="middle" font-size="11" font-weight="normal"></text>
-<text x="1020.0" y="171.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">clock gate (core_region)</text>
-<text x="1020.0" y="185.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">irq_req / irq_id / ack</text>
-<text x="1020.0" y="199.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">debug_req (pass-through)</text>
-<text x="1020.0" y="213.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">core_busy</text>
-<polyline points="300,95 330,95" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="300,185 330,185" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="580,140 620,140" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-<polyline points="455,220 455,250" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
-<polyline points="580,360 620,360" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="850,420 850,290" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="580,280 600,280 600,270 620,270" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
-<polyline points="870,175 910,175" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect data-box="top" data-container="1" x="10" y="10" width="1140" height="580" fill="#F2F2F2" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="top" x="580.0" y="29" text-anchor="middle" font-size="14" font-weight="bold">event_unit_top (event_unit_flex 1.4.1)</text>
+<rect data-box="bus" data-container="0" x="30" y="60" width="270" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="bus" x="165.0" y="91.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">speriph_slave (0x1020_0800)</text>
+<text data-owner="bus" x="165.0" y="105.66666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ periph_FIFO_id (pipeline)</text>
+<rect data-box="dmx" data-container="0" x="30" y="150" width="270" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="dmx" x="165.0" y="181.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">eu_direct_link[8]</text>
+<text data-owner="dmx" x="165.0" y="195.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">(core demux 0x1020_7C00)</text>
+<rect data-box="mux" data-container="0" x="330" y="60" width="250" height="160" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="mux" x="455.0" y="115.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">event_unit_interface_mux</text>
+<text data-owner="mux" x="455.0" y="143.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">addr[10:7] → core / barrier /</text>
+<text data-owner="mux" x="455.0" y="157.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">SW trig / SoC FIFO</text>
+<text data-owner="mux" x="455.0" y="171.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">barrier arb: ff1 (fixed prio)</text>
+<rect data-box="core" data-container="0" x="620" y="60" width="250" height="230" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="core" x="745.0" y="115.66666666666667" text-anchor="middle" font-size="11" font-weight="bold">event_unit_core × 8</text>
+<text data-owner="core" x="745.0" y="143.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">event_mask, irq_mask</text>
+<text data-owner="core" x="745.0" y="157.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">event_buffer (32 bit)</text>
+<text data-owner="core" x="745.0" y="171.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">sw_events_mask</text>
+<text data-owner="core" x="745.0" y="185.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">clock FSM:</text>
+<text data-owner="core" x="745.0" y="199.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">ACTIVE / SLEEP /</text>
+<text data-owner="core" x="745.0" y="213.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">IRQ_WHILE_SLEEP</text>
+<text data-owner="core" x="745.0" y="227.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">→ core_clock_en_o</text>
+<text data-owner="core" x="745.0" y="241.66666666666669" text-anchor="middle" font-size="11" font-weight="normal">→ irq_req / irq_id</text>
+<rect data-box="barr" data-container="0" x="330" y="250" width="250" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="barr" x="455.0" y="276.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">hw_barrier_unit × 8</text>
+<text data-owner="barr" x="455.0" y="290.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">trigger / target mask</text>
+<rect data-box="mut" data-container="0" x="330" y="330" width="250" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="mut" x="455.0" y="358.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">hw_mutex_unit × 1 (32-bit msg)</text>
+<rect data-box="dis" data-container="0" x="330" y="400" width="250" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="dis" x="455.0" y="428.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">hw_dispatch (FIFO 8)</text>
+<rect data-box="trg" data-container="0" x="330" y="470" width="250" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="trg" x="455.0" y="498.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">interc_sw_evt_trig (8 SW event)</text>
+<rect data-box="soc" data-container="0" x="620" y="330" width="250" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="soc" x="745.0" y="361.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">soc_periph_fifo (depth 8)</text>
+<text data-owner="soc" x="745.0" y="375.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">← SoC event 8-bit (CDC FIFO)</text>
+<rect data-box="map" data-container="0" x="620" y="420" width="250" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="map" x="745.0" y="459.6666666666667" text-anchor="middle" font-size="11" font-weight="bold">cluster_event_map</text>
+<text data-owner="map" x="745.0" y="473.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">DMA, timer, HWPE, cluster evt</text>
+<text data-owner="map" x="745.0" y="487.6666666666667" text-anchor="middle" font-size="11" font-weight="normal">→ 32-bit event line / core</text>
+<rect data-box="cores" data-container="0" x="910" y="60" width="220" height="230" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<text data-owner="cores" x="1020.0" y="143.66666666666666" text-anchor="middle" font-size="11" font-weight="bold">8 × RISC-V core</text>
+<text data-owner="cores" x="1020.0" y="171.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">clock gate (core_region)</text>
+<text data-owner="cores" x="1020.0" y="185.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">irq_req / irq_id / ack</text>
+<text data-owner="cores" x="1020.0" y="199.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">debug_req (pass-through)</text>
+<text data-owner="cores" x="1020.0" y="213.66666666666666" text-anchor="middle" font-size="11" font-weight="normal">core_busy</text>
+<polyline data-edge="0" points="300,95 330,95" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="1" points="300,185 330,185" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="2" points="580,140 620,140" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline data-edge="3" points="455,220 455,250" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline data-edge="4" points="745,330 745,290" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="5" points="870,470 890,470 890,270 870,270" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="6" points="580,280 600,280 600,270 620,270" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline data-edge="7" points="870,175 910,175" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
 </svg>

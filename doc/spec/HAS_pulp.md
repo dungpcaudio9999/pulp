@@ -80,7 +80,7 @@ Edge AI/ML inference, xử lý tín hiệu (audio, image) năng lượng thấp,
 
 ### 3.1 Block diagram
 
-![PULP top-level](diagrams/has_pulp_top.svg)
+![Sơ đồ khối top-level PULP](diagrams/has_pulp_top.svg)
 
 *Nguồn: [diagrams/has_pulp_top.drawio](diagrams/has_pulp_top.drawio)*
 
@@ -123,7 +123,7 @@ pulp                              rtl/pulp/pulp.sv
 
 ## 4. Memory map
 
-![Memory map](diagrams/has_memory_map.svg)
+![Memory map hệ thống](diagrams/has_memory_map.svg)
 
 | Vùng | Start | End (exclusive) | Size | Slave | Nguồn |
 |---|---|---|---|---|---|
@@ -163,7 +163,7 @@ Trong `soc_interconnect`, mỗi master đi qua một `tcdm_demux` với 3 nhóm 
 
 ## 6. Clock, reset và power
 
-![Clock / reset](diagrams/has_clock_reset.svg)
+![Cấu trúc clock và reset](diagrams/has_clock_reset.svg)
 
 ### 6.1 Clock domains
 

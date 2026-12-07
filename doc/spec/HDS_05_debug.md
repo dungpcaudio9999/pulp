@@ -52,7 +52,7 @@ pad TDI → dmi_jtag (TAP #1, RISC-V DTM) → int_td → jtag_tap_top (TAP #2, P
 
 ## 3. Block diagram
 
-![HDS-05](diagrams/hds05_debug.svg)
+![Sơ đồ khối hệ thống debug (JTAG, Debug Module)](diagrams/hds05_debug.svg)
 
 *Nguồn: [diagrams/hds05_debug.drawio](diagrams/hds05_debug.drawio)*
 

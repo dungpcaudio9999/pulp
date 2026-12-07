@@ -53,7 +53,7 @@ MCHAN (Multi-CHANnel DMA) chuyển dữ liệu giữa TCDM (L1 của cluster) v�
 
 ## 3. Block diagram
 
-![HDS-06](diagrams/hds06_mchan.svg)
+![Sơ đồ khối MCHAN (dmac_wrap)](diagrams/hds06_mchan.svg)
 
 *Nguồn: [diagrams/hds06_mchan.drawio](diagrams/hds06_mchan.drawio)*
 

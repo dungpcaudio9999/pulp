@@ -66,7 +66,7 @@ Cluster nối với SoC qua 2 cổng AXI bất đồng bộ:
 
 ## 3. Block diagram
 
-![HDS-04](diagrams/hds04_cluster.svg)
+![Sơ đồ khối pulp_cluster](diagrams/hds04_cluster.svg)
 
 *Nguồn: [diagrams/hds04_cluster.drawio](diagrams/hds04_cluster.drawio)*
 

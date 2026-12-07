@@ -53,7 +53,7 @@ Nhờ cơ chế này, barrier/mutex/chờ DMA không tốn năng lượng busy-w
 
 ## 3. Block diagram
 
-![HDS-07](diagrams/hds07_event_unit.svg)
+![Sơ đồ khối event_unit_top](diagrams/hds07_event_unit.svg)
 
 *Nguồn: [diagrams/hds07_event_unit.drawio](diagrams/hds07_event_unit.drawio)*
 

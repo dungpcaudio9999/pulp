@@ -48,7 +48,7 @@ Localparam của `pulp` (`pulp.sv:82–115`): `AXI_ADDR_WIDTH=32`, `AXI_CLUSTER_
 
 ## 3. Block diagram
 
-![HDS-01](diagrams/hds01_top_safe_domain.svg)
+![Sơ đồ khối top-level và safe_domain](diagrams/hds01_top_safe_domain.svg)
 
 *Nguồn: [diagrams/hds01_top_safe_domain.drawio](diagrams/hds01_top_safe_domain.drawio)*
 

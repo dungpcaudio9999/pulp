@@ -62,7 +62,7 @@ Localparam nội bộ: `NB_L2_BANKS = NB_L2_CHANNELS = 4`, `L2_BANK_SIZE = 32768
 
 ## 3. Block diagram
 
-![HDS-02](diagrams/hds02_soc_domain.svg)
+![Sơ đồ khối pulp_soc](diagrams/hds02_soc_domain.svg)
 
 *Nguồn: [diagrams/hds02_soc_domain.drawio](diagrams/hds02_soc_domain.drawio)*
 

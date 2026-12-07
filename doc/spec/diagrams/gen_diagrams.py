@@ -10,18 +10,15 @@ from xml.sax.saxutils import escape
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-# Color palette (fill, stroke) by domain / role
-C = {
-    "top":     ("#F5F5F5", "#666666"),
-    "safe":    ("#D5E8D4", "#82B366"),
-    "soc":     ("#DAE8FC", "#6C8EBF"),
-    "cluster": ("#FFE6CC", "#D79B00"),
-    "mem":     ("#FFF2CC", "#D6B656"),
-    "bus":     ("#E1D5E7", "#9673A6"),
-    "per":     ("#F8CECC", "#B85450"),
-    "dbg":     ("#E6E6E6", "#4D4D4D"),
-    "ext":     ("#FFFFFF", "#999999"),
-}
+# Monochrome palette (fill, stroke): professional black-and-white drawings.
+# Containers get a very light grey so nested blocks stay readable in print.
+_W = ("#FFFFFF", "#000000")
+C = {k: _W for k in ("top", "safe", "soc", "cluster", "mem", "bus", "per", "dbg", "ext")}
+CONTAINER = ("#F2F2F2", "#000000")
+
+
+def _fill(b):
+    return CONTAINER if b["container"] else C[b["kind"]]
 
 
 class Diagram:
@@ -34,20 +31,22 @@ class Diagram:
                                kind=kind, container=container, font=font))
         return bid
 
-    def edge(self, pts, label="", both=False, dashed=False, width=2):
-        """pts: list of (x, y) absolute points; arrow at last point."""
+    def edge(self, pts, label="", both=False, dashed=False, width=1.5, lp=None):
+        """pts: list of (x, y) absolute points; arrow at last point.
+        lp: optional (x, y) centre of the label; default is the middle of the
+        first segment."""
         self.edges.append(dict(pts=pts, label=label, both=both,
-                               dashed=dashed, width=width))
+                               dashed=dashed, width=width, lp=lp))
 
     # ------------------------------------------------------------------ drawio
     def to_drawio(self):
         cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>']
         for b in self.boxes:
-            fill, stroke = C[b["kind"]]
+            fill, stroke = _fill(b)
             va = "top" if b["container"] else "middle"
-            style = (f"rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor={fill};"
-                     f"strokeColor={stroke};verticalAlign={va};fontStyle=1;"
-                     f"fontSize={b['font']};strokeWidth=2;")
+            style = (f"rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor={fill};"
+                     f"strokeColor={stroke};verticalAlign={va};fontStyle={1 if b['container'] else 0};"
+                     f"fontSize={b['font']};strokeWidth=1.5;")
             lbl = escape(b["label"].replace("\n", "<br>"), {'"': "&quot;"})
             cells.append(
                 f'<mxCell id="{b["id"]}" value="{lbl}" style="{style}" vertex="1" parent="1">'
@@ -63,6 +62,13 @@ class Diagram:
             mids = "".join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in e["pts"][1:-1])
             arr = f'<Array as="points">{mids}</Array>' if mids else ""
             lbl = escape(e["label"], {'"': "&quot;"})
+            if e["lp"] and e["label"]:
+                # free-standing text cell at the requested label position
+                cells.append(
+                    f'<mxCell id="l{i}" value="{lbl}" style="text;html=1;fontSize=11;fontFamily=Arial;'
+                    f'align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">'
+                    f'<mxGeometry x="{e["lp"][0] - 40}" y="{e["lp"][1] - 8}" width="80" height="16" as="geometry"/></mxCell>')
+                lbl = ""
             cells.append(
                 f'<mxCell id="e{i}" value="{lbl}" style="{style}" edge="1" parent="1">'
                 f'<mxGeometry relative="1" as="geometry">'
@@ -77,16 +83,17 @@ class Diagram:
     # --------------------------------------------------------------------- svg
     def to_svg(self):
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-             f'viewBox="0 0 {self.w} {self.h}" font-family="Helvetica, Arial, sans-serif">',
+             f'viewBox="0 0 {self.w} {self.h}" font-family="Arial, Helvetica, sans-serif">',
              '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
              'markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" '
-             'fill="#333"/></marker></defs>',
+             'fill="#000"/></marker></defs>',
              f'<rect width="{self.w}" height="{self.h}" fill="#FFFFFF"/>']
         # containers first so that children are drawn on top
         for b in sorted(self.boxes, key=lambda b: not b["container"]):
-            fill, stroke = C[b["kind"]]
-            o.append(f'<rect x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" '
-                     f'rx="6" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+            fill, stroke = _fill(b)
+            o.append(f'<rect data-box="{b["id"]}" data-container="{int(b["container"])}" '
+                     f'x="{b["x"]}" y="{b["y"]}" width="{b["w"]}" height="{b["h"]}" '
+                     f'fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
             lines = b["label"].split("\n")
             lh = b["font"] + 3
             if b["container"]:
@@ -94,22 +101,29 @@ class Diagram:
             else:
                 y0 = b["y"] + b["h"] / 2 - (len(lines) - 1) * lh / 2 + b["font"] / 3
             for k, ln in enumerate(lines):
+                if not ln.strip():
+                    continue
                 weight = "bold" if k == 0 else "normal"
-                o.append(f'<text x="{b["x"] + b["w"] / 2}" y="{y0 + k * lh}" text-anchor="middle" '
+                o.append(f'<text data-owner="{b["id"]}" x="{b["x"] + b["w"] / 2}" y="{y0 + k * lh}" text-anchor="middle" '
                          f'font-size="{b["font"]}" font-weight="{weight}">{escape(ln)}</text>')
-        for e in self.edges:
+        for i, e in enumerate(self.edges):
             d = " ".join(f"{x},{y}" for x, y in e["pts"])
             dash = ' stroke-dasharray="6,4"' if e["dashed"] else ""
             start = ' marker-start="url(#a)"' if e["both"] else ""
-            o.append(f'<polyline points="{d}" fill="none" stroke="#333" stroke-width="{e["width"]}"'
+            o.append(f'<polyline data-edge="{i}" points="{d}" fill="none" stroke="#000" stroke-width="{e["width"]}"'
                      f'{dash} marker-end="url(#a)"{start}/>')
             if e["label"]:
-                (x1, y1), (x2, y2) = e["pts"][0], e["pts"][1]
-                mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+                if e["lp"]:
+                    mx, my = e["lp"]
+                else:
+                    (x1, y1), (x2, y2) = e["pts"][0], e["pts"][1]
+                    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+                    if y1 == y2:      # horizontal: label above the line, arrowheads stay visible
+                        my -= 12
                 tw = 6.2 * len(e["label"]) + 6
-                o.append(f'<rect x="{mx - tw / 2}" y="{my - 9}" width="{tw}" height="16" fill="#FFFFFF" opacity="0.9"/>')
-                o.append(f'<text x="{mx}" y="{my + 3}" text-anchor="middle" font-size="11" '
-                         f'fill="#222">{escape(e["label"])}</text>')
+                o.append(f'<rect data-lblbg="{i}" x="{mx - tw / 2}" y="{my - 8}" width="{tw}" height="15" fill="#FFFFFF"/>')
+                o.append(f'<text data-label="{i}" x="{mx}" y="{my + 4}" text-anchor="middle" font-size="11" '
+                         f'fill="#000">{escape(e["label"])}</text>')
         o.append("</svg>\n")
         return "\n".join(o)
 
@@ -187,7 +201,7 @@ def has_clock():
     d.edge([(380, 325), (460, 325)])
     d.edge([(590, 325), (620, 325)])
     d.edge([(750, 325), (810, 325)])
-    d.edge([(685, 390), (685, 245)], dashed=True, width=1)
+    d.edge([(605, 390), (605, 265), (685, 265), (685, 245)], dashed=True, width=1)
     return d
 
 
@@ -214,21 +228,21 @@ def has_memmap():
 
 # ===================================================================== HDS 01
 def hds_top():
-    d = Diagram("hds01_top_safe_domain", 1100, 520)
+    d = Diagram("hds01_top_safe_domain", 1140, 520)
     d.box("io", 20, 20, 160, 480, "Chip pads\n(pad_*)\nSPI, UART, CAM,\nSDIO, I2C×2, I2S,\nGPIO[31:0],\nHyperBus,\nJTAG, bootsel,\nreset_n, xtal", "ext", font=11)
-    d.box("pf", 220, 20, 200, 480, "pad_frame\n\npad_functional_pd/pu\nOEN = ~oe\nPEN = ~cfg[0]", "safe", font=11)
-    d.box("sd", 460, 20, 330, 480, "safe_domain", "safe", True)
-    d.box("pc", 480, 60, 290, 170, "pad_control\n\nfunctional mux 4:1 / pad\n(pad_mux_i[127:0])\npad_cfg_i[383:0] → pad_cfg_o[72:0][5:0]\nGPIO / I2C / SPI / SDIO / I2S /\nUART / CAM / HyperBus routing", "safe", font=11)
-    d.box("rg", 480, 260, 290, 60, "rstgen (ref_clk_i)\nrst_ni → rstn_por", "safe")
-    d.box("sc", 480, 340, 290, 60, "slow_clk_o\n(ASIC: ref_clk; FPGA: fpga_slow_clk_gen)", "safe", font=11)
-    d.box("df", 480, 420, 290, 60, "DFT outputs tied 0\ntest_mode / test_clk / dft_cg_en", "safe", font=11)
-    d.box("soc", 840, 20, 240, 300, "soc_domain\n\nperipheral I/O\npad_cfg_o / pad_mux_o\ngpio_out/dir/cfg\njtag_*", "soc", font=11)
-    d.box("cl", 840, 360, 240, 140, "cluster_domain\n\nAXI async + events", "cluster", font=11)
-    d.edge([(180, 260), (220, 260)], "inout", both=True)
-    d.edge([(420, 145), (480, 145)], "in/out/oe + cfg", both=True)
-    d.edge([(770, 145), (840, 145)], "peripheral signals", both=True)
-    d.edge([(770, 290), (840, 290)], "rstn_por")
-    d.edge([(960, 320), (960, 360)], "CDC", both=True)
+    d.box("pf", 210, 20, 150, 480, "pad_frame\n\npad_functional_pd/pu\nOEN = ~oe\nPEN = ~cfg[0]", "safe", font=11)
+    d.box("sd", 470, 20, 330, 480, "safe_domain", "safe", True)
+    d.box("pc", 490, 60, 290, 170, "pad_control\n\nfunctional mux 4:1 / pad\n(pad_mux_i[127:0])\npad_cfg_i[383:0] → pad_cfg_o[72:0][5:0]\nGPIO / I2C / SPI / SDIO / I2S /\nUART / CAM / HyperBus routing", "safe", font=11)
+    d.box("rg", 490, 260, 290, 60, "rstgen (ref_clk_i)\nrst_ni → rstn_por", "safe")
+    d.box("sc", 490, 340, 290, 60, "slow_clk_o\n(ASIC: ref_clk; FPGA: fpga_slow_clk_gen)", "safe", font=11)
+    d.box("df", 490, 420, 290, 60, "DFT outputs tied 0\ntest_mode / test_clk / dft_cg_en", "safe", font=11)
+    d.box("soc", 900, 20, 220, 300, "soc_domain\n\nperipheral I/O\npad_cfg_o / pad_mux_o\ngpio_out/dir/cfg\njtag_*", "soc", font=11)
+    d.box("cl", 900, 360, 220, 140, "cluster_domain\n\nAXI async + events", "cluster", font=11)
+    d.edge([(180, 260), (210, 260)], both=True)
+    d.edge([(360, 145), (490, 145)], "in/out/oe + cfg", both=True)
+    d.edge([(780, 145), (900, 145)], "peripheral signals", both=True)
+    d.edge([(780, 290), (900, 290)], "rstn_por")
+    d.edge([(1010, 320), (1010, 360)], "CDC", both=True)
     return d
 
 
@@ -242,7 +256,7 @@ def hds_soc():
     d.box("cdcm", 870, 50, 280, 150, "axi_cdc_dst  (cluster→SoC)\naxi_cdc_src  (SoC→cluster)\ncdc_fifo_gray_src (events)\nedge_propagator_rx", "bus", font=11)
     d.box("ico", 30, 240, 1120, 190, "soc_interconnect_wrap", "bus", True)
     d.box("a64", 870, 280, 260, 60, "axi64_2_lint32_wrap\n64-bit AXI → 4× TCDM", "bus", font=11)
-    d.box("dmx", 50, 280, 380, 60, "tcdm_demux (per master)\nL2 rules: priv/ROM | interleaved | AXI", "bus", font=11)
+    d.box("dmx", 50, 280, 800, 60, "tcdm_demux (per master)\nL2 rules: priv/ROM | interleaved | AXI", "bus", font=11)
     d.box("ilx", 50, 360, 250, 50, "interleaved_crossbar", "bus", font=11)
     d.box("ctx", 320, 360, 250, 50, "contiguous_crossbar", "bus", font=11)
     d.box("lax", 590, 360, 260, 50, "lint2axi → axi_xbar_intf", "bus", font=11)
@@ -262,8 +276,9 @@ def hds_soc():
     d.edge([(525, 410), (525, 470)])
     d.edge([(720, 410), (720, 470)])
     d.edge([(1000, 410), (1000, 470)])
-    d.edge([(240, 340), (240, 360)], width=1)
-    d.edge([(850, 385), (870, 385)], "periph")
+    for x in (175, 445, 720):
+        d.edge([(x, 340), (x, 360)], width=1)
+    d.edge([(850, 385), (870, 385)], "periph", lp=(860, 349))
     return d
 
 
@@ -411,8 +426,8 @@ def hds_eu():
     d.edge([(300, 185), (330, 185)])
     d.edge([(580, 140), (620, 140)], both=True)
     d.edge([(455, 220), (455, 250)], both=True)
-    d.edge([(580, 360), (620, 360)])
-    d.edge([(850, 420), (850, 290)])
+    d.edge([(745, 330), (745, 290)])
+    d.edge([(870, 470), (890, 470), (890, 270), (870, 270)])
     d.edge([(580, 280), (600, 280), (600, 270), (620, 270)])
     d.edge([(870, 175), (910, 175)], both=True)
     return d
@@ -428,18 +443,18 @@ def hds_ccu():
     d.box("fsm", 300, 160, 180, 100, "boot FSM\nRESET\u2192BOOT\u2192\nWAIT_FETCH\u2192LIMBO", "cluster", font=11)
     d.box("regs", 500, 60, 180, 340, "Registers\n\nEOC\nFETCH_EN[7:0]\nEVENT\nHCI_CTRL / HWPE_EN\nFREGFILE_DIS\nCLUSTER_CG_EN\nDBG_RESUME / STATUS\nDBG_HALT_MASK\nBOOT_ADDR[0..7]\nTCDM_ARB_POLICY[1:0]", "cluster", font=11)
     d.box("dbg", 300, 290, 180, 110, "debug halt logic\nrising edge of\n|(halted & mask)\n\u2192 core_halt_o", "dbg", font=11)
-    d.box("o1", 760, 30, 320, 50, "fetch_enable_o[8], boot_addr_o[8] \u2192 cores", "cluster", font=11)
-    d.box("o2", 760, 100, 320, 50, "eoc_o \u2192 SoC / tb", "soc", font=11)
-    d.box("o3", 760, 170, 320, 50, "cluster_cg_en_o \u2192 cluster_clock_gate", "cluster", font=11)
-    d.box("o4", 760, 240, 320, 50, "hci_ctrl_o, hwpe_en_o, TCDM_arb_policy_o", "bus", font=11)
-    d.box("o5", 760, 310, 320, 50, "fregfile_disable_o \u2192 cores (FPU RF)", "cluster", font=11)
-    d.box("o6", 760, 380, 320, 40, "core_halt_o / core_resume_o (not connected)", "dbg", font=10)
+    d.box("o1", 760, 63, 320, 44, "fetch_enable_o[8], boot_addr_o[8] \u2192 cores", "cluster", font=11)
+    d.box("o2", 760, 123, 320, 44, "eoc_o \u2192 SoC / tb", "soc", font=11)
+    d.box("o3", 760, 183, 320, 44, "cluster_cg_en_o \u2192 cluster_clock_gate", "cluster", font=11)
+    d.box("o4", 760, 243, 320, 44, "hci_ctrl_o, hwpe_en_o, TCDM_arb_policy_o", "bus", font=11)
+    d.box("o5", 760, 303, 320, 44, "fregfile_disable_o \u2192 cores (FPU RF)", "cluster", font=11)
+    d.box("o6", 760, 363, 320, 44, "core_halt_o / core_resume_o (not connected)", "dbg", font=10)
     d.edge([(240, 75), (300, 95)])
     d.edge([(240, 220), (300, 210)])
     d.edge([(480, 95), (500, 95)])
     d.edge([(480, 210), (500, 210)])
-    for y in (55, 125, 195, 265, 335, 400):
-        d.edge([(680, min(y, 390)), (760, y)], width=1)
+    for k in range(6):
+        d.edge([(680, 85 + 60 * k), (760, 85 + 60 * k)], width=1)
     return d
 
 

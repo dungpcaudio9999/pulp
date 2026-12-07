@@ -30,3 +30,12 @@ Nếu sửa trực tiếp file `.drawio`, cần xuất lại `.svg` bằng draw.
 ## Quy ước
 - **[TBD]**: thông tin chưa xác nhận được từ source; cần review.
 - Tham chiếu `file:line` dựa trên commit ghi ở trang đầu mỗi tài liệu.
+
+## Bản DOCX
+
+- `docx/*.docx`: bản Word của HAS và HDS_01…08 (A4, Arial, đen trắng, có mục lục và đánh số hình).
+  Khi mở lần đầu, Word sẽ hỏi cập nhật field: chọn **Yes** để điền mục lục.
+- Tạo lại:
+  1. `python3 diagrams/gen_diagrams.py` — sinh `.drawio` + `.svg`.
+  2. `node diagrams/check_render.js` — kiểm tra layout (box chồng lấn, chữ tràn box, đường nối cắt box, nhãn chồng lấn) và xuất `.png` độ phân giải 3×.
+  3. `node md2docx.js` — chuyển Markdown → `docx/`.
